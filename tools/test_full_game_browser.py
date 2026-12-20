@@ -770,12 +770,20 @@ with sync_playwright() as pw:
     page.wait_for_timeout(80)
     before_scroll=page.evaluate("window.scrollY")
     assert before_scroll>0
-    for _ in range(10):
+    # With two columns the tenth ply may fit while only the eleventh overflows.
+    # Go to the final row and verify the selected move itself stays in view.
+    for _ in range(11):
         page.evaluate("document.getElementById('btn-replay-next').click()")
         assert abs(page.evaluate("window.scrollY")-before_scroll)<=2, 'replay navigation moved the page'
-    assert page.locator('#replay-counter').inner_text()=='10 / 11'
+    assert page.locator('#replay-counter').inner_text()=='11 / 11'
     list_metrics=page.locator('#replay-movelist').evaluate(
-        "(node) => ({top:node.scrollTop, height:node.clientHeight, content:node.scrollHeight})")
+        """node => {
+          const list = node.getBoundingClientRect();
+          const current = node.querySelector('li.current').getBoundingClientRect();
+          return {top:node.scrollTop, height:node.clientHeight, content:node.scrollHeight,
+                  visible:current.top >= list.top - 1 && current.bottom <= list.bottom + 1};
+        }""")
+    assert list_metrics['visible'], list_metrics
     if list_metrics['content']>list_metrics['height']:
         assert list_metrics['top']>0, 'overflowed move list did not scroll internally'
     for _ in range(5):
@@ -785,7 +793,7 @@ with sync_playwright() as pw:
     # L-05: famous games moved from record tabs to the sixth learning chapter;
     # viewing the last ply saves viewed state, language refreshes annotations.
     page.locator('#learn-cats .chip').nth(5).click(force=True)
-    assert page.locator('#learn-list .study-item').count()==15
+    assert page.locator('#learn-list .study-item').count()==20
     assert page.locator('.card-kifu .tab').count()==2
     assert page.locator('#tab-games').count()==0
     page.locator('#learn-list .study-item').first.click(force=True)
