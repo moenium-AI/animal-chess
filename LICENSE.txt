@@ -1,5 +1,5 @@
 どうぶつチェス / Animal Chess
-© Animal Chess contributors. All rights reserved.
+© 2026 moenium. All rights reserved.
 
 ブラウザで無料で遊べます。個別に明記された第三者の著作物を除き、
 本作のコード、画像、音楽、教材について、改変や再配布を一般に許諾する
