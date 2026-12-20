@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     page.goto('http://localhost/index.html')
     assert page.inner_text('footer a') == 'ライセンス'
     assert page.locator('footer a').get_attribute('href') == 'LICENSE.txt'
-    assert 'Jeff Hlywa' in (root / 'LICENSE.txt').read_text(encoding='utf8')
+    assert '© 2026 moenium. All rights reserved.' in (root / 'LICENSE.txt').read_text(encoding='utf8')
     page.click('button[data-tab="puzzle"]')
     page.select_option('#puzzle-grade', '4')
     assert page.locator('.puzzle-item').count() == 8

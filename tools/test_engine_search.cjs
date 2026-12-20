@@ -10,7 +10,7 @@ vm.runInContext(fs.readFileSync(path.join(root,'js/chess.js'),'utf8'),context);
 let src = fs.readFileSync(path.join(root,'js/engine.js'),'utf8');
 const original = 'return { chooseMove, bestMove, cancelPending, mateMoves, LEVELS };';
 assert.ok(src.includes(original));
-src = src.replace(original, 'return { chooseMove, bestMove, cancelPending, mateMoves, LEVELS, _test:{quiesce,search,analyzeRoot,repetitionKey,sideEval,findImmediateMate,findForcedMateInTwo,sparseMatingEndgame,materialBalance,hangingMaterialLoss,safeCandidatePool,basicMatingEndgame} };');
+src = src.replace(original, 'return { chooseMove, bestMove, cancelPending, mateMoves, LEVELS, _test:{chooseFromPool,queenThreat,rootRisk,pawnChases,pawnScore,rookScore,intuitiveBonus,selectCandidate,quiesce,search,analyzeRoot,repetitionKey,sideEval,findImmediateMate,findForcedMateInTwo,sparseMatingEndgame,materialBalance,hangingMaterialLoss,safeCandidatePool,basicMatingEndgame} };');
 vm.runInContext(src,context);
 const {Chess,Engine} = vm.runInContext('({Chess,Engine})',context);
 const {quiesce,search,repetitionKey,sideEval,analyzeRoot} = Engine._test;
@@ -140,6 +140,155 @@ for(let i=0;i<10;i++){
 
 // Exercise the publicly exposed asynchronous selector repeatedly, including
 // low clock settings where ordinary iterative deepening cannot complete.
+// Keep the full-window diagnostic search as an oracle for the narrower
+// production window. All candidates in range must retain exact scores.
+for (const fen of [initial.fen(), '4k3/2p5/8/3pP3/8/2N5/8/4K3 w - d6 0 12']) {
+  const all = analyzeRoot(fen,2,Infinity,true,0);
+  for (const margin of [0,45,120]) {
+    const selected = analyzeRoot(fen,2,Infinity,true,margin,true);
+    const candidates = rows => Array.from(rows.filter(r=>r.score>=rows[0].score-margin),
+      r=>r.move.from+r.move.to+':'+r.score).sort();
+    assert.deepEqual(candidates(selected),candidates(all),'root pruning changed playable moves');
+  }
+}
+
+const {pawnScore,rookScore,intuitiveBonus,selectCandidate} = Engine._test;
+const empty = Array(8).fill(0);
+const pawns = [...empty];
+pawns[0] = 1 << 2;
+const isolated = pawnScore(pawns,empty,0,2,true,true);
+const enemy = [...empty];
+enemy[1] = 1 << 1;
+assert.ok(isolated > pawnScore(pawns,enemy,0,2,true,true),'advanced passer');
+assert.equal(isolated,pawnScore([32,...empty.slice(1)],empty,0,5,false,true),'symmetric files');
+pawns[1] = 1 << 3;
+assert.ok(pawnScore(pawns,empty,0,2,true,true)>isolated,'protected passer');
+pawns[0] |= 1 << 4;
+assert.ok(pawnScore(pawns,empty,0,4,true,true)<0,'doubled rear pawn');
+assert.ok(rookScore(empty,empty,1)>rookScore(empty,enemy,1));
+assert.ok(rookScore(empty,enemy,1)>rookScore(pawns,enemy,1));
+const develop = {piece:'n',color:'w',from:'g1',to:'f3'};
+const wander = {piece:'n',color:'w',from:'f3',to:'g5'};
+assert.ok(intuitiveBonus(develop,true)>intuitiveBonus(wander,true));
+assert.equal(intuitiveBonus(wander,false),0);
+const choices = [{move:wander,score:20},{move:develop,score:10}];
+assert.equal(selectCandidate(choices,Engine.LEVELS[10],true),choices[0]);
+
+// The black c-pawn can chase a bishop with a double push. A blocked
+// pawn on the same file must never be used as a speculative reply.
+const chase = new Chess('6k1/2p5/8/8/3B4/8/8/6K1 b - - 0 1');
+const blocked = new Chess('6k1/2p5/2n5/8/3B4/8/8/6K1 b - - 0 1');
+assert.deepEqual(Array.from(Engine._test.pawnChases(chase,'d4'),m=>m.to),['c5']);
+assert.equal(Engine._test.pawnChases(blocked,'d4').length,0);
+const chaseFen = chase.fen();
+const chaseCtx = config(chase);
+quiesce(chase,-1000000,1000000,Infinity,chaseCtx,1,{captured:'p',piece:'b',to:'d4'});
+assert.ok(chaseCtx.nodes > 2,'the chased bishop gets quiet retreats');
+assert.equal(chase.fen(),chaseFen);
+assert.equal(chaseCtx.rep.size,1);
+
+// A tempting neutral move must not invite Fool's Mate when a safe
+// alternative scores within the beginner's selection margin.
+const exposed = new Chess();
+exposed.move('f3'); exposed.move('e5');
+const fromG2 = exposed.fast_moves().find(m=>m.from==='g2' && m.to==='g4');
+const fromE2 = exposed.fast_moves().find(m=>m.from==='e2' && m.to==='e4');
+const before = exposed.fen();
+const screened = Engine._test.safeCandidatePool(exposed,
+  [{move:fromG2,score:40},{move:fromE2,score:20}],50);
+assert.equal(screened.length,1);
+assert.equal(screened[0].move,fromE2);
+assert.equal(exposed.fen(),before);
+
+// The bishop can take a pawn, but a rook can chase it while the knight
+// is attacked twice and tied to the queen. Verify both colors.
+for (const [fen,raid,defence] of [
+  ['r2r2k1/ppp2pp1/4b1qp/2b1P3/3N4/P3B1P1/5PBP/R2Q2KR w - - 1 18','Bxb7','Qa4'],
+  ['r2q2kr/5pbp/p3b1p1/3n4/2B1p3/4B1QP/PPP2PP1/R2R2K1 b - - 1 18','Bxb2','Qa5']
+]) {
+  const g = new Chess(fen);
+  const capture = g.move(raid);
+  const after = g.fen();
+  assert.ok(Engine._test.rootRisk(g,capture)>100);
+  assert.equal(g.fen(),after,'testing a chase must preserve the position');
+  g.undo();
+  const expired = analyzeRoot(fen,4,-1,true,0,true);
+  assert.equal(expired[0].move.piece,'q','fallback must untie the queen from the knight');
+  assert.ok(g.move(expired[0].move));
+  g.undo();
+  for (const prune of [true,false]) {
+    const rows = analyzeRoot(fen,1,Infinity,true,0,prune);
+    assert.equal(g.move(rows[0].move).san,defence);
+    g.undo();
+  }
+}
+const freePawn = new Chess('r3k3/1p6/8/8/8/8/6B1/6K1 w - - 0 1');
+const profit = freePawn.move('Bxb7');
+assert.equal(Engine._test.rootRisk(freePawn,profit),0,'a sound pawn capture has no blanket penalty');
+freePawn.undo();
+assert.equal(freePawn.move(analyzeRoot(freePawn.fen(),2,Infinity,true,0,true)[0].move).san,'Bxb7');
+
+// The quiet knight check after the rook captures the queen ends the game.
+const smother = new Chess('5r1k/6pp/7N/8/2Q5/8/8/K7 w - - 0 1');
+const forced = analyzeRoot(smother.fen(),2,Infinity,true,0,true)[0];
+assert.ok(forced.score>99000);
+assert.equal(smother.move(forced.move).san,'Qg8+');
+assert.ok(smother.move('Rxg8'));
+assert.equal(smother.move(smother.quiet_checks().find(m=>m.to==='f7')).san,'Nf7#');
+
+// At the nominal capture limit, finish a recapture on the same square.
+const exchange = new Chess('4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1');
+const exchangeFen = exchange.fen();
+const leaf = quiesce(exchange,-1000000,1000000,Infinity,config(exchange),4,
+  {captured:'r',piece:'q',to:'d5'});
+assert.ok(leaf>300,'a hanging queen is not safe at the horizon');
+assert.equal(exchange.fen(),exchangeFen);
+
+// Shallow searches must distinguish a mate threat with a second target
+// from a threat that a single knight retreat can parry.
+const evans = new Chess('r1bqk2r/pppp1ppp/2n5/b7/2BNn3/2P5/P4PPP/RNBQ1RK1 w kq - 0 9');
+const evansFen = evans.fen();
+function threat(san) {
+  const move = evans.move(san);
+  const after = evans.fen();
+  const bonus = Engine._test.queenThreat(evans,move);
+  assert.equal(evans.fen(),after);
+  evans.undo();
+  return bonus;
+}
+assert.ok(threat('Qh5') > threat('Qf3'));
+assert.equal(evans.fen(),evansFen);
+for (const prune of [true,false]) {
+  const rows = analyzeRoot(evansFen,1,Infinity,true,45,prune);
+  assert.equal(evans.move(rows[0].move).san,'Qh5');
+  evans.undo();
+}
+
+// Trading rooks on different squares is a legal defensive resource.
+const defence = new Chess('r1b4R/ppp1k1p1/1bp4p/8/2B1Nn2/8/P4PPP/3R2K1 b - - 4 22');
+const defenceFen = defence.fen();
+const block = defence.move('Bg4');
+assert.ok(defence.move('Rxa8'));
+assert.ok(defence.move('Bxd1'));
+for (let n=0;n<3;n++) defence.undo();
+assert.equal(Engine._test.hangingMaterialLoss(defence,block,
+  Engine._test.materialBalance(defence,'b'),'b'),0);
+assert.equal(defence.fen(),defenceFen);
+
+const french = new Chess('r3r1k1/1ppq1ppp/p1b1p3/3pP3/2PP4/P3Q2P/2PN1PPK/R4R2 w - - 3 18');
+const active = analyzeRoot(french.fen(),1,Infinity,true,45,true);
+assert.ok(['c5','cxd5'].includes(french.move(active[0].move).san));
+
+const english = new Chess('r2q1rk1/ppp2ppp/3b4/3Nn3/4P1b1/6P1/PP1P1PBP/R1B1QR1K b - - 4 13');
+const englishFen = english.fen();
+const options = ['Nd3','Nf3'].map((san,i)=>{
+  const move = english.move(san);
+  english.undo();
+  return {move,score:-42-5*i};
+});
+assert.equal(Engine._test.chooseFromPool(english,options,Engine.LEVELS[5],false),options[0]);
+assert.equal(english.fen(),englishFen);
+
 async function regression() {
   const saved = Engine.LEVELS[4].timeMs;
   try {

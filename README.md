@@ -63,6 +63,6 @@ The game is played directly at the link above. Technical instructions and histor
 
 © 2026 moenium. All rights reserved.
 
-無料でプレイできます。本作独自のコード・画像・音楽・教材の改変や再配布について、一般向けの利用許諾は設定されていません。同梱の [chess.js](js/chess.js) には BSD 2-Clause が適用されます。[権利表示と第三者ライセンス全文](LICENSE.txt)
+無料でプレイできます。本作独自のコード・画像・音楽・教材の改変や再配布について、一般向けの利用許諾は設定されていません。チェスのルール判定には本作独自の[実装](js/chess.js)を使用しています。[権利表示](LICENSE.txt)
 
-The game is free to play. No general license to modify or redistribute the original work is granted. The bundled [chess.js](js/chess.js) uses the BSD 2-Clause License. See [notices and full third-party terms](LICENSE.txt).
+The game is free to play. No general license to modify or redistribute the original work is granted. Animal Chess uses its own [chess rules implementation](js/chess.js). See the [copyright notice](LICENSE.txt).

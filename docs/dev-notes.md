@@ -8,7 +8,7 @@ Notes for working on the code. You do not need to read this file just to play th
 | --- | --- |
 | `index.html` | Page layout |
 | `css/style.css` | Styles, animations, and responsive layout (two columns ⇔ one column) |
-| `js/chess.js` | Chess rules ([chess.js](https://github.com/jhlywa/chess.js) v0.13.4, BSD-2-Clause) |
+| `js/chess.js` | Animal Chess rules, move generation and PGN replay |
 | `js/engine.js` | AI engine (alpha-beta search + iterative deepening) and mate solver |
 | `js/pieces.js` | Piece-set definitions for Simple mode |
 | `js/sprite_data.js` | Pixel-art data for 3D mode, shared with the Python validation tools |
@@ -132,7 +132,7 @@ At 1099 px or less, the layout automatically switches to one column; the breakpo
 | --- | --- |
 | `index.html` | 画面レイアウト |
 | `css/style.css` | スタイル・アニメーション・レスポンシブ対応（2列⇔1列） |
-| `js/chess.js` | チェスのルール処理（[chess.js](https://github.com/jhlywa/chess.js) v0.13.4、BSD-2-Clause） |
+| `js/chess.js` | 本作独自のルール判定・合法手生成・PGN再生 |
 | `js/engine.js` | AIエンジン（アルファベータ探索＋反復深化）・詰みソルバー |
 | `js/pieces.js` | シンプルモードのピースセット定義 |
 | `js/sprite_data.js` | 3Dモード用ドット絵データ。Python検証ツールと共有 |
