@@ -66,15 +66,17 @@ const LESSON_COMPARISONS = {
   "op_london": {
     "ply": 4,
     "alternative": [
-      "Bg5"
+      "Bg5",
+      "e6",
+      "e3"
     ],
     "main": {
       "ja": "Bf4はロンドン・システムの代表的なビショップ配置で、e5に影響します。",
       "en": "Bf4 is the London System's characteristic bishop placement and influences e5."
     },
     "other": {
-      "ja": "Bg5も合法な展開手で、g5のビショップは黒ナイトf6を狙います。両者は計画が違います。",
-      "en": "Bg5 is another legal development, attacking the knight on f6. It follows a different plan."
+      "ja": "Bg5でf6を狙い、黒がe6ならナイトの後ろにクイーンが見える。白はe3でd4を支えよう。",
+      "en": "Bg5 targets f6. After e6 the queen is behind the knight. White can reinforce d4 with e3."
     },
     "theme": "plans"
   },
@@ -126,7 +128,10 @@ const LESSON_COMPARISONS = {
   },
   "cb_smother": {
     "ply": 1,
-    "alternative": ["Rxf7", "Qxf7"],
+    "alternative": [
+      "Rxf7",
+      "Qxf7"
+    ],
     "main": {
       "ja": "黒が...Kg8を選ぶと、Nh6+のダブルチェックからクイーンを捨てる窒息メイトが成立します。",
       "en": "After ...Kg8, the double check Nh6+ leads to a smothered mate with a queen sacrifice."
@@ -139,7 +144,10 @@ const LESSON_COMPARISONS = {
   },
   "cb_decoy": {
     "ply": 1,
-    "alternative": ["Qd5", "Bxd5+"],
+    "alternative": [
+      "Qd5",
+      "Bxd5+"
+    ],
     "main": {
       "ja": "黒が...Kh8とキングを逃がすとNf7+でキングとクイーンをフォークでき、クイーンを取れます。",
       "en": "After ...Kh8, Nf7+ forks the king and queen, allowing White to capture the queen."
@@ -152,7 +160,10 @@ const LESSON_COMPARISONS = {
   },
   "cb_interference": {
     "ply": 1,
-    "alternative": ["Kf7", "c8=Q"],
+    "alternative": [
+      "Kf7",
+      "c8=Q"
+    ],
     "main": {
       "ja": "黒が...Rxc7ならdxc7でルークを取り返して昇格へ進めます。掲載手順は応手の一例です。",
       "en": "After ...Rxc7, dxc7 wins the rook and advances toward promotion. This is one possible defensive line."
@@ -241,5 +252,279 @@ const LESSON_COMPARISONS = {
       "en": "Nf3 develops a knight but permits ...dxe4. Calculate the possible recapture before evaluating the line."
     },
     "theme": "capture"
+  },
+  "op_italian": {
+    "ply": 5,
+    "alternative": [
+      "Nf6",
+      "d3"
+    ],
+    "main": {
+      "ja": "Bc5は白の弱点f2をにらむ。",
+      "en": "Bc5 eyes the vulnerable f2-pawn."
+    },
+    "other": {
+      "ja": "Nf6がe4を狙ったら、d3で守りながらc1のビショップの道を開こう。",
+      "en": "Meet the attack on e4 with d3, opening a diagonal for the c1-bishop."
+    },
+    "theme": "plans"
+  },
+  "op_ruylopez": {
+    "ply": 5,
+    "alternative": [
+      "Nf6",
+      "O-O"
+    ],
+    "main": {
+      "ja": "a6でビショップに行き先を選ばせる。",
+      "en": "The a-pawn asks the bishop to decide where to go."
+    },
+    "other": {
+      "ja": "ベルリン防御のNf6には、先にキャスリングする手がある。e4を取られたらルークをe1へ出す筋に注目。",
+      "en": "Against the Berlin, castle first. If Black takes on e4, consider bringing the rook to e1."
+    },
+    "theme": "plans"
+  },
+  "op_sicilian": {
+    "ply": 3,
+    "alternative": [
+      "Nc6",
+      "d4",
+      "cxd4",
+      "Nxd4"
+    ],
+    "main": {
+      "ja": "d6でe5を押さえ、c8のビショップの道を開ける。",
+      "en": "The d6-pawn covers e5 and frees the c8-bishop."
+    },
+    "other": {
+      "ja": "Nc6でd4を狙われても中央で交換できる。d4で取り返した白ナイトを黒ナイトが狙う点に注目。",
+      "en": "White can still open the center with d4. After the exchange the c6-knight attacks White’s knight on d4."
+    },
+    "theme": "plans"
+  },
+  "op_french": {
+    "ply": 4,
+    "alternative": [
+      "e5",
+      "c5",
+      "c3"
+    ],
+    "main": {
+      "ja": "Nc3はe4を守り、中央に駒を集める。",
+      "en": "Nc3 defends e4 and develops a piece."
+    },
+    "other": {
+      "ja": "e5で中央を閉じたら、黒はc5で土台のd4を攻める。白はc3で支えよう。",
+      "en": "After e5 locks the center, Black strikes at the base on d4 with c5. Reinforce it with c3."
+    },
+    "theme": "plans"
+  },
+  "op_qgd": {
+    "ply": 3,
+    "alternative": [
+      "dxc4",
+      "e3",
+      "Nf6",
+      "Bxc4"
+    ],
+    "main": {
+      "ja": "e6でd5を支えて中央に残る。",
+      "en": "The e6-pawn supports Black’s foothold on d5."
+    },
+    "other": {
+      "ja": "黒がc4を取ったら、e3でビショップの道を開く。Nf6なら展開しながら取り返せる。",
+      "en": "If Black accepts, e3 clears the bishop’s path. After Nf6, recapture and develop in one move."
+    },
+    "theme": "plans"
+  },
+  "op_carokann": {
+    "ply": 4,
+    "alternative": [
+      "e5",
+      "Bf5",
+      "Nf3"
+    ],
+    "main": {
+      "ja": "Nc3でe4を守り、交換に備える。",
+      "en": "Nc3 protects e4 and prepares to recapture."
+    },
+    "other": {
+      "ja": "白がe5と進めば、黒はe6で道を閉じる前にBf5。白はNf3で中央を支える。",
+      "en": "When White advances, develop with Bf5 before e6 shuts the diagonal. White supports the center with Nf3."
+    },
+    "theme": "plans"
+  },
+  "op_scotch": {
+    "ply": 7,
+    "alternative": [
+      "Nf6",
+      "Nxc6",
+      "bxc6",
+      "e5"
+    ],
+    "main": {
+      "ja": "Bc5でd4のナイトに圧力をかける。",
+      "en": "Bc5 adds pressure to the knight on d4."
+    },
+    "other": {
+      "ja": "Nf6はe4を狙う。先にc6で交換してからe5と進めば、今度は白がナイトを追える。",
+      "en": "Nf6 attacks e4. Exchange on c6 first, then push e5 to chase the knight."
+    },
+    "theme": "plans"
+  },
+  "op_scandinavian": {
+    "ply": 3,
+    "alternative": [
+      "Nf6",
+      "d4",
+      "Nxd5"
+    ],
+    "main": {
+      "ja": "Qxd5はすぐに取り返すが、Nc3でクイーンが狙われる。",
+      "en": "Qxd5 restores material immediately but allows Nc3 with tempo."
+    },
+    "other": {
+      "ja": "黒が取り返すのを遅らせたら、白はd4で中央を確保。黒はナイトでd5を取り返せる。",
+      "en": "Use the delay to claim the center with d4. Black can then recover the pawn with the knight."
+    },
+    "theme": "plans"
+  },
+  "op_kingsindian": {
+    "ply": 11,
+    "alternative": [
+      "c5",
+      "d5"
+    ],
+    "main": {
+      "ja": "e5はd4に圧力をかけ、中央の形を問う。",
+      "en": "The e5 thrust challenges d4."
+    },
+    "other": {
+      "ja": "反対側からc5でもd4を攻められる。白はd5と押し、c6とe6を押さえて場所を広げる。",
+      "en": "Black can challenge d4 from the other side with c5. Advance to d5 to gain space and control c6 and e6."
+    },
+    "theme": "plans"
+  },
+  "op_english": {
+    "ply": 1,
+    "alternative": [
+      "c5",
+      "Nc3",
+      "Nc6",
+      "g3"
+    ],
+    "main": {
+      "ja": "e5は白のd4進出に備える。",
+      "en": "The e5-pawn controls d4."
+    },
+    "other": {
+      "ja": "左右対称の形では、白はg3でビショップをg2に出す準備をし、長い対角線を使おう。",
+      "en": "In the symmetrical line, prepare Bg2 with g3 to use the long diagonal."
+    },
+    "theme": "plans"
+  },
+  "op_kingsgambit": {
+    "ply": 3,
+    "alternative": [
+      "exf4",
+      "Nf3"
+    ],
+    "main": {
+      "ja": "Bc5はポーンを取らずにf2を狙う。",
+      "en": "Bc5 declines the pawn and targets f2."
+    },
+    "other": {
+      "ja": "黒がf4を取ったらNf3でh4を守ろう。クイーンのチェックに備えながら展開できる。",
+      "en": "After Black accepts, Nf3 controls h4, guarding against a queen check while developing."
+    },
+    "theme": "plans"
+  },
+  "op_vienna": {
+    "ply": 3,
+    "alternative": [
+      "Nc6",
+      "Bc4",
+      "Bc5"
+    ],
+    "main": {
+      "ja": "Nf6は白のe4を攻める。",
+      "en": "Nf6 attacks e4."
+    },
+    "other": {
+      "ja": "Nc6はe5を守る。白はBc4でf7に照準を合わせ、黒もBc5でf2を狙える。",
+      "en": "Nc6 guards e5. Aim at f7 with Bc4, and watch for Black targeting f2 in return."
+    },
+    "theme": "plans"
+  },
+  "op_petrov": {
+    "ply": 5,
+    "alternative": [
+      "Nxe4",
+      "Qe2",
+      "Nf6",
+      "Nc6+"
+    ],
+    "main": {
+      "ja": "d6で先に白ナイトを追うと、発見チェックの仕掛けを避けられる。",
+      "en": "Drive the white knight away with d6 first to avoid a discovered check."
+    },
+    "other": {
+      "ja": "すぐに取り返すとQe2が黒ナイトを攻撃。Nf6にNc6+で白クイーンのチェックとナイトのクイーン取りが重なる。",
+      "en": "After the immediate recapture, Qe2 attacks the knight. If it retreats to f6, Nc6+ uncovers check and attacks Black’s queen."
+    },
+    "theme": "plans"
+  },
+  "op_slav": {
+    "ply": 3,
+    "alternative": [
+      "dxc4",
+      "Nf3",
+      "Nf6",
+      "e3"
+    ],
+    "main": {
+      "ja": "c6でd5を守り、c8のビショップの道を残す。",
+      "en": "The c6-pawn defends d5 without blocking the c8-bishop."
+    },
+    "other": {
+      "ja": "黒がすぐ取ればクイーンズ・ギャンビット・アクセプテッドに移る。ナイトを出し、e3からBxc4を準備しよう。",
+      "en": "Taking immediately transposes to the Queen’s Gambit Accepted. Develop the knight and prepare Bxc4 with e3."
+    },
+    "theme": "plans"
+  },
+  "op_nimzo": {
+    "ply": 4,
+    "alternative": [
+      "Nf3",
+      "b6",
+      "g3"
+    ],
+    "main": {
+      "ja": "Nc3はe4を支えるが、Bb4のピンを許す。",
+      "en": "Nc3 supports e4 but allows the pin with Bb4."
+    },
+    "other": {
+      "ja": "先にNf3ならc3にピンの標的がない。黒がb6でBb7を準備したら、白もg3から同じ対角線を争える。",
+      "en": "With Nf3 there is no target on c3. When b6 prepares Bb7, use g3 to contest the same diagonal."
+    },
+    "theme": "plans"
+  },
+  "op_dutch": {
+    "ply": 5,
+    "alternative": [
+      "g6",
+      "g3",
+      "Bg7"
+    ],
+    "main": {
+      "ja": "e6はf5を支え、黒マスのビショップの道を開く。",
+      "en": "The e6-pawn reinforces f5 and frees the dark-squared bishop."
+    },
+    "other": {
+      "ja": "黒がg6からBg7を狙えば、白もg3でBg2を準備できる。黒のビショップがd4に向くことを覚えておこう。",
+      "en": "If Black prepares Bg7 with g6, White can prepare Bg2 with g3. Watch the possible pressure down the long diagonal toward d4."
+    },
+    "theme": "plans"
   }
 };

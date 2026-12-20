@@ -47,12 +47,82 @@ class LearningTests(unittest.TestCase):
         lesson = next(l for l in lessons_gen.LESSONS if l['id'] == 'cb_zwischenzug')
         direct = chess.Board(lesson['fen']); direct.push_san('Rxd8')
         board = chess.Board(lesson['fen']); board.push_san('Bxh2+')
-        self.assertEqual(set(board.san(m) for m in board.legal_moves), {'Kh1', 'Kf1'})
-        for reply in ['Kh1', 'Kf1']:
-            branch = board.copy(); branch.push_san(reply); branch.push_san('Rxd8')
+        self.assertEqual(set(board.san(m) for m in board.legal_moves), {'Kh1'})
+        for reply in board.legal_moves:
+            branch = board.copy(); branch.push(reply); branch.push_san('Rxd8')
             for piece in [chess.ROOK, chess.BISHOP, chess.KNIGHT]:
                 self.assertEqual(len(branch.pieces(piece, chess.BLACK)), len(direct.pieces(piece, chess.BLACK)))
             self.assertEqual(len(branch.pieces(chess.PAWN, chess.WHITE)), len(direct.pieces(chess.PAWN, chess.WHITE)) - 1)
+
+    def test_distinct_one_move_patterns(self):
+        # Compare every alternative after the move. Ignore the starting square
+        # and a spectator king, but retain captures, promotions and pawn direction.
+        seen = {}
+        for puzzle in verify_puzzles.read_catalog():
+            if puzzle['mateIn'] != 1:
+                continue
+            for san in puzzle['solutions']:
+                board = chess.Board(puzzle['fen'])
+                move = board.parse_san(san)
+                captured = board.piece_type_at(move.to_square)
+                board.push(move)
+                king = board.king(board.turn)
+                shapes = []
+                for mirror in (1, -1):
+                    pieces = []
+                    for square, piece in board.piece_map().items():
+                        if (piece.piece_type == chess.KING and piece.color != board.turn
+                                and chess.square_distance(square, king) > 2
+                                and chess.square_distance(square, move.to_square) > 1):
+                            continue
+                        dx = chess.square_file(square) - chess.square_file(king)
+                        dy = chess.square_rank(square) - chess.square_rank(king)
+                        pieces.append((piece.piece_type, piece.color == board.turn,
+                                       square == move.to_square, mirror * dx,
+                                       dy if board.turn == chess.BLACK else -dy))
+                    shapes.append(sorted(pieces))
+                key = (captured, move.promotion, tuple(min(shapes)))
+                prior = seen.setdefault(key, puzzle['id'])
+                self.assertEqual(prior, puzzle['id'], f"Repeated finish after {san}")
+
+    def test_new_puzzle_motifs(self):
+        puzzles = {p['id']: p for p in verify_puzzles.read_catalog()}
+        def start(name):
+            return chess.Board(puzzles[name]['fen'])
+
+        castle = start('mate-long-castle')
+        self.assertTrue(castle.is_castling(castle.parse_san('O-O-O#')))
+        ep = start('mate-en-passant-ray')
+        self.assertTrue(ep.is_en_passant(ep.parse_san('exd6#')))
+        ep.push_san('exd6#')
+        self.assertEqual(set(ep.checkers()), {chess.A5})
+        smother = start('mate-smother-sacrifice')
+        smother.push_san('Qg8+')
+        self.assertEqual([smother.san(m) for m in smother.legal_moves], ['Rxg8'])
+        smother.push_san('Rxg8')
+        smother.push_san('Nf7#')
+        self.assertTrue(smother.is_checkmate())
+        fork = start('tactic-fork-pinned-pawn')
+        fork.push_san('Nf6+')
+        self.assertTrue(fork.is_pinned(chess.BLACK, chess.G7))
+        guard = start('tactic-fork-remove-guard')
+        self.assertIn(chess.D6, guard.attackers(chess.BLACK, chess.B5))
+        skewer = start('tactic-skewer-king-support')
+        skewer.push_san('Rxe5+')
+        self.assertIn(chess.D4, skewer.attackers(chess.WHITE, chess.E5))
+        relative = start('tactic-pin-bishop-relative')
+        relative.push_san('Bg5')
+        self.assertIn(chess.H4, relative.attackers(chess.WHITE, chess.G5))
+        relative.push_san('Rh7')
+        self.assertFalse(relative.is_check(), 'Rh7+ used to win the bishop')
+        self.assertEqual(relative.push_san('Bxd8').to_square, chess.D8)
+        pin = start('tactic-pin-stop-mate')
+        pin.push(chess.Move.null())
+        pin.push_san('Rc1#')
+        self.assertTrue(pin.is_checkmate())
+        pin = start('tactic-pin-stop-mate')
+        pin.push_san('Be4')
+        self.assertTrue(pin.is_pinned(chess.BLACK, chess.C6))
 
     def test_complete_puzzle_trees_with_independent_solver(self):
         puzzles = audit_learning.read_data('puzzles.js', 'PUZZLES')
@@ -138,7 +208,7 @@ class LearningTests(unittest.TestCase):
 
     def test_puzzle_validator_accepts_reordered_mate_answers(self):
         puzzle = copy.deepcopy(next(p for p in verify_puzzles.read_catalog()
-                                   if p['id'] == 'mate-queen-knight-endgame'))
+                                   if p['id'] == 'mate-long-castle'))
         puzzle['solutions'].reverse()
         for answers in puzzle['continuations'].values():
             answers.reverse()

@@ -12,7 +12,7 @@ const byId=new Map([...LESSONS,...INTRO_LESSONS,...EXTRA_LESSONS].map(l=>[l.id,l
 const keys=Object.keys(LESSON_COMPARISONS);
 // Stable coverage: dropping a curated comparison must fail the regression.
 const EXPECTED_COMPARISONS = [
-  'bk_stalemate','bk_mate','bk_castling','bk_enpassant','op_london',
+  'bk_stalemate','bk_mate','bk_castling','bk_enpassant', ...[...byId.values()].filter(l=>l.cat==='opening').map(l=>l.id),
   'pr_pin','cb_checkcapture','cb_knightfork2','cb_rookfile','cb_windmill',
   'cb_smother','cb_decoy','cb_interference',
   'eg_rookbehind','eg_passadvance','pr_trade'
@@ -42,6 +42,11 @@ for(const id of keys){
   assert.equal(root.fen(),fen,id+' baseline was modified');
   positions[id]={main,other,root};
 }
+assert.equal(positions.op_petrov.other.in_check(),true);
+const petrov = positions.op_petrov.other;
+petrov.undo(); petrov.undo();
+assert.ok(petrov.moves().includes("Nf6"), "the knight is not pinned after Qe2");
+for(const san of ["Nf6","Nc6+","Be7","Nxd8"]) assert.ok(petrov.move(san),san);
 assert.equal(positions.bk_stalemate.main.in_stalemate(),true,'Qf7 must stalemate');
 assert.equal(positions.bk_stalemate.other.in_stalemate(),false,'Qf6+ avoids stalemate');
 assert.equal(positions.bk_mate.other.in_checkmate(),false,'g3 must avoid the immediate mate');

@@ -11,7 +11,7 @@ const Chess = vm.runInContext('Chess',ctx);
 const catalogue = JSON.parse(fs.readFileSync(path.join(__dirname, 'puzzle_catalog.json'),'utf8')).puzzles;
 const byId = new Map(catalogue.map(p=>[p.id,p]));
 const ids = catalogue.filter(p=>p.id.startsWith('tactic-') && ![
- 'tactic-knight-queen-fork','tactic-knight-rook-fork','tactic-pawn-fork',
+ 'tactic-knight-queen-fork','tactic-fork-pinned-pawn','tactic-pawn-fork',
  'tactic-absolute-pin','tactic-relative-pin','tactic-rook-skewer',
  'tactic-discovered-attack','tactic-promotion','tactic-double-check',
  'tactic-en-passant','tactic-knight-underpromotion','tactic-rook-underpromotion',
@@ -43,7 +43,7 @@ function play(id){const p=byId.get('tactic-'+id);assert.ok(p, id);const before=n
  return {g:before, move:result, before:new Chess(p.fen)};
 }
 const forks={
- 'fork-knight-queen':['d6','n',[['f7','k'],['b5','q']]],
+ 'fork-remove-guard':['d6','n',[['f7','k'],['b5','q']]],
  'fork-knight-rooks':['f5','n',[['d4','r'],['h4','r']]],
  'fork-rook-minors':['d4','r',[['d7','n'],['d1','b']]],
  'fork-queen-minors':['e4','q',[['e7','n'],['e1','n']]],
@@ -61,7 +61,7 @@ const pins={
  'pin-queen-knight':['c5','q','c7','n','c8','k'],
  'pin-bishop-relative':['g5','b','e7','r','d8','q'],
  'pin-rook-relative':['f2','r','f5','b','f8','q'],
- 'pin-bishop-king-2':['e4','b','c6','r','b7','k'],
+ 'pin-stop-mate':['e4','b','c6','r','b7','k'],
 };
 for(const [id,[square,type,front,frontType,back,backType]] of Object.entries(pins)){
  const {g}=play(id);piece(g,square,type,'w');piece(g,front,frontType,'b');piece(g,back,backType,'b');
@@ -75,7 +75,7 @@ for(const [id,[square,type,front,frontType,back,backType]] of Object.entries(pin
 }
 const skewers={
  'skewer-bishop-king':['c4','b','e6','k','g8','r'],
- 'skewer-rook-queen':['e5','r','e7','k','e8','q'],
+ 'skewer-king-support':['e5','r','f5','k','h5','q'],
 };
 for(const [id,[square,type,front,frontType,back,backType]] of Object.entries(skewers)){
  const {g}=play(id);piece(g,square,type,'w');piece(g,front,frontType,'b');piece(g,back,backType,'b');

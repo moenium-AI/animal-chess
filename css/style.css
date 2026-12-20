@@ -735,3 +735,11 @@ html, body {
 .venue.v3d .bq-guest canvas.spr[data-royal="1"] {
   image-rendering: auto;
 }
+
+.puzzle-filters { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+.puzzle-filters select { flex:1; min-width:0; font:inherit; padding:5px 8px; }
+#puzzle-feedback:not(:empty) { margin-top:8px; color:#7d390b; line-height:1.5; font-size:.9rem; }
+.square.coach-focus { outline:3px dashed #b44900; outline-offset:-4px; box-shadow:inset 0 0 0 4px #ffefb4; }
+
+.game-footer { text-align:center; padding:12px 8px 20px; font-size:.82rem; color:var(--ink); }
+.game-footer a { color:inherit; text-underline-offset:3px; }

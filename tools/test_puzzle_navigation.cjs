@@ -13,6 +13,7 @@ const get = name => {
 const ctx = vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/puzzles.js'), 'utf8'), ctx);
 vm.runInContext(`
+let reviewOnly=false,puzzleGrade=0,reviewIds=new Set();
 let puzzleTheme='all', puzzleLevel='all', solvedPuzzles=new Set();
 ${get('puzzleMatchesFilter')}
 ${get('nextPuzzleAfter')}

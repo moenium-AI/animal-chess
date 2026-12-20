@@ -4,6 +4,13 @@ Animal Chess の主な変更を時系列でまとめています。日々の細�
 
 This page records notable changes. Consult the linked pull requests and reports for detailed implementation and validation history.
 
+## パズルの復習と定跡の比較 / Puzzle review and opening variations
+
+- 全80問のうち類似する7問を差し替え、問題名とヒントを見直しました。難易度を4段階から選べます。
+- 誤答時に着目するマスや応手を表示します。誤答やヒントの使用で復習リストに追加し、自力で解き直すとリストから外れます。
+- 17の定跡すべてに比較手順を用意し、ペトロフの解説を訂正しました。
+- Seven replacement puzzles, four difficulty levels, position-specific hints and a review list help players practice. All 17 openings now include a playable alternative.
+
 ## 2026-10-27 — 全レベルの自然な棋風 / Natural AI across all levels
 
 - 定跡・基本戦術探索・終盤評価を全レベルで共有。Lv1も序盤定跡を使い、明確な短手数のメイトは見逃さないようにしました。

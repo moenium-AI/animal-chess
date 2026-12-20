@@ -285,3 +285,18 @@ node tools/summarize_ai_tournament.cjs matches.json
 These details are engineering observations, not promises about game difficulty. AI, chess logic, puzzle content and Miniature mode should not be changed as part of purely graphical edits.
 
 これらの数値は研究時点の診断結果であり、実戦レーティングではありません。グラフィックのみの変更ではAI・チェスロジック・パズルやミニチュアモードに触れないでください。
+
+### パズルの難易度と復習
+
+`tools/puzzle_catalog.json` の `difficulty` は手数とは独立した教材上の目安。基本形を見つける入門、駒の連携を読む初級、複数の手筋や特殊ルールを組み合わせる中級、応手の分岐や引き分けの回避を読む挑戦の4段階で設定する。実測レーティングではない。
+
+誤答またはヒント使用で復習対象に加え、最初からノーヒント・誤答なしで解くと外す。ブラウザ内の `animalchess_review_v1` に対象IDを保存し、クリア履歴とは独立に扱う。
+
+問題を更新したら次のコマンドで日英データと詰み問題の防御手を再生成し、採点と説明を検証する。Python 側は python-chess を使用する。戦術問題の着目マスは `js/puzzle_coach.js` にも反映する。
+
+```sh
+node tools/build_puzzles.cjs
+python tools/build_puzzle_replies.py
+python tools/verify_puzzles.py
+node tools/test_puzzle_coach.cjs
+```

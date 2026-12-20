@@ -4,9 +4,9 @@ const PUZZLE_EN = {
   "Hello from the Back Rank",
   "The pawns in front of the king remove its escape squares. Invade the back rank with the rook!"
  ],
- "puzzle-003": [
-  "The Closed Door",
-  "The queen can also finish a back-rank attack. Enter from the side against the king boxed in by pawns."
+ "mate-long-castle": [
+  "The Great Castle Shuffle",
+  "White’s own rooks block both sides of the king. Black has two ways to bring the rook to d8. One moves the king as well."
  ],
  "puzzle-004": [
   "Side Capture Mate",
@@ -32,9 +32,9 @@ const PUZZLE_EN = {
   "The Queen on the Castle",
   "Your king controls the enemy king’s escape squares. Coordinate king and queen to cover the rest and deliver mate."
  ],
- "puzzle-014": [
-  "Check from Afar",
-  "The queen can remove every escape from a distance. Box the king in with your king and the finish is safe."
+ "mate-en-passant-ray": [
+  "Now You See Them…",
+  "Black just played d7–d5. Find the special capture that clears both pawns off the fifth rank and opens the rook’s path from a5."
  ],
  "puzzle-016": [
   "The Arabian Trap",
@@ -85,7 +85,7 @@ const PUZZLE_EN = {
   "Check along the bishop diagonal; the rook controls the escape file."
  ],
  "mate-pawn-capture-mate": [
-  "A Little Bite for the Chick",
+  "One Little Bite",
   "Capture with the pawn to give check; the knight and rook cover the exits."
  ],
  "mate-queen-knight-cover": [
@@ -120,9 +120,9 @@ const PUZZLE_EN = {
   "Climb the Ladder",
   "Use two rooks to drive the king up one rank at a time: seal a rank, then alternate checks."
  ],
- "puzzle-031": [
-  "Twin-Tower Plan",
-  "Even from far apart, two rooks can build a ladder and drive the king to the edge."
+ "mate-smother-sacrifice": [
+  "No Room at the Castle",
+  "Force the rook onto g8 with check. Once the king is boxed in by its own pieces, use the piece that can jump."
  ],
  "puzzle-033": [
   "Drive to the Edge",
@@ -188,9 +188,9 @@ const PUZZLE_EN = {
   "The Pony's Greedy Jump",
   "Play a knight check that also attacks the queen. On f7, the knight attacks the king on h8 and the queen on d8."
  ],
- "tactic-knight-rook-fork": [
-  "The Pony's Detour",
-  "Give check while attacking the rook. A knight on f6 attacks the king on h7 and the rook on d7."
+ "tactic-fork-pinned-pawn": [
+  "Who’s Afraid?",
+  "The rook on g1 pins the g7-pawn. Fork the king and rook with a knight on a square that looks unsafe."
  ],
  "tactic-pawn-fork": [
   "A Little Fork in the Road",
@@ -205,11 +205,11 @@ const PUZZLE_EN = {
   "Place the bishop on the diagonal. Moving the knight on d5 would expose the queen on c6: a relative pin."
  ],
  "tactic-knight-underpromotion": [
-  "The Chick Becomes a Pony",
+  "A Most Unlikely Makeover",
   "Promote to a knight on c8, checking the king on e7 while attacking the rook on a7. Your rook on c1 supports the advancing pawn."
  ],
  "tactic-promotion": [
-  "The Chick Dresses Up",
+  "All Dressed Up",
   "Reach the last rank and promote the pawn to a queen. Your new queen gives check immediately."
  ],
  "tactic-rook-skewer": [
@@ -220,9 +220,9 @@ const PUZZLE_EN = {
   "Don't Dress Up Too Much",
   "c8=Q causes stalemate. c8=B and c8=N immediately draw due to insufficient material. Only c8=R avoids a draw and allows play to continue (Black can reply Ka6)."
  ],
- "tactic-fork-knight-queen": [
-  "One Leap, Two Surprises",
-  "Give check with a knight while attacking the queen."
+ "tactic-fork-remove-guard": [
+  "One Leap, Two Prizes",
+  "The black knight guards the queen on b5. Capture the guard with your knight and fork the king and queen."
  ],
  "tactic-fork-knight-rooks": [
   "Which Castle Shall We Visit?",
@@ -258,26 +258,26 @@ const PUZZLE_EN = {
  ],
  "tactic-pin-bishop-relative": [
   "The Queen Behind the Castle",
-  "Place the bishop so the rook sits in front of the more valuable queen on a long diagonal."
+  "Move the bishop to a square guarded by the h4-pawn. Line up the rook on e7 with the queen behind it. Watch for a rook move that gives check."
  ],
  "tactic-pin-rook-relative": [
-  "Who's Behind the Owl?",
+  "Who’s Hiding Back There?",
   "Play Rf2 to pin the bishop to the queen behind it. White’s queen on d1 helps answer counterattacks."
  ],
  "tactic-skewer-bishop-king": [
   "Found You Behind the King",
   "Give check with your bishop, with the rook behind the king."
  ],
- "tactic-skewer-rook-queen": [
-  "The King's Hidden Treasure",
-  "Give check with the rook while the enemy queen sits behind the king."
+ "tactic-skewer-king-support": [
+  "A Royal Escort",
+  "Your king protects the square beside the black king. Take the knight with check and skewer the queen behind the king."
  ],
  "tactic-discovery-knight-queen": [
   "The Pony Opens a Secret Path",
   "Move the knight with check while uncovering the rook on e1 against the queen on e8. White’s second rook adds tactical support."
  ],
  "tactic-discovery-pawn-bishop": [
-  "The Window the Chick Opened",
+  "One Step Opens a Window",
   "Advance the pawn to unblock a bishop attack on the rook."
  ],
  "tactic-defender-bishop": [
@@ -289,7 +289,7 @@ const PUZZLE_EN = {
   "Capture the pawn defending the knight."
  ],
  "tactic-defender-bishop-2": [
-  "Watch Out for the Owl",
+  "The Diagonal Lookout",
   "Black's bishop on g4 defends the rook on d7. White's bishop on a4 already attacks that rook, so remove its defender first."
  ],
  "tactic-doublecheck-knight": [
@@ -309,15 +309,15 @@ const PUZZLE_EN = {
   "Use your bishop-supported rook to capture the enemy rook with check."
  ],
  "tactic-bishop-sacrifice-check": [
-  "The Owl Says Bon Appétit",
+  "Pardon My Diagonal!",
   "Capture the h7 pawn with a bishop supported by your knight and give check."
  ],
  "tactic-promotion-knight-majors": [
   "A Greedy New Pony",
   "Promote to a knight on g8 with check. The knight forks the king on h6, queen on e7 and rook on f6, while the bishop on c4 protects the new knight."
  ],
- "tactic-pin-bishop-king-2": [
-  "The King Behind the Castle",
-  "Move the bishop from b1 to e4 to pin the rook on c6 to the king on b7. Create a new diagonal pin."
+ "tactic-pin-stop-mate": [
+  "Just in Time!",
+  "Black threatens Rc1#. Pin the c6-rook to the black king with your bishop so it cannot move."
  ]
 };

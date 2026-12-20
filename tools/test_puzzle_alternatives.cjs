@@ -10,8 +10,9 @@ const js=(name)=>fs.readFileSync(path.join(root,'js',name+'.js'),'utf8');
 const app=js('app');
 function extract(name){const m=app.match(new RegExp('^function '+name+'\\([^]*?^}', 'm'));assert.ok(m,'missing '+name);return m[0]}
 const ctx=vm.createContext({console});
-for(const file of ['chess','learning','puzzles'])vm.runInContext(js(file),ctx);
+for(const file of ['chess','learning','puzzles','puzzle_replies','puzzle_coach'])vm.runInContext(js(file),ctx);
 vm.runInContext(`
+const reviewIds=new Set(),markForReview=()=>{},renderPuzzleGoal=()=>{};
 let mode='puzzle',cpuThinking=false,selected=null,legalTargets=[],puzzle,game;
 let solvedPuzzles=new Set(),toastMessage='',saved=0;
 const boardEl={classList:{add(){},remove(){}}}, tr=x=>x;

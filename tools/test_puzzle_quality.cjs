@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const js = (name) => fs.readFileSync(path.join(root, 'js', name + '.js'), 'utf8');
 const ctx = vm.createContext({console});
-for (const file of ['chess', 'learning', 'puzzles', 'puzzle_en']) vm.runInContext(js(file), ctx);
+for (const file of ['chess', 'learning', 'puzzles', 'puzzle_replies', 'puzzle_coach', 'puzzle_en']) vm.runInContext(js(file), ctx);
 const catalog = JSON.parse(vm.runInContext('JSON.stringify(PUZZLES)', ctx));
 const en = JSON.parse(vm.runInContext('JSON.stringify(PUZZLE_EN)', ctx));
 const source = JSON.parse(fs.readFileSync(path.join(root, 'tools/puzzle_catalog.json'), 'utf8'));
@@ -111,7 +111,7 @@ function play(id) {
 }
 for(const [id,king,loot] of [
   ['tactic-knight-queen-fork','h8','d8'],
-  ['tactic-knight-rook-fork','h7','d7'],
+  ['tactic-fork-pinned-pawn','g8','d7'],
 ]) {
   const g=play(id);
   const landing=id==='tactic-knight-queen-fork'?'f7':'f6';
@@ -236,7 +236,8 @@ for(const file of ['puzzles','puzzle_en']) vm.runInContext(js(file),ui);
 const listFns=['puzzleText','puzzleThemeLabel','puzzleSafeText','puzzleMatchesFilter','renderPuzzleList'];
 vm.runInContext(`const I18N={language:'en'};
 const PUZZLE_THEME_EN={fork:'Fork',pin:'Pin'},PUZZLE_THEME_JA={};
-const wrap={children:[],scrollTop:0,set innerHTML(v){this.children=[];}, appendChild(c){this.children.push(c)}};
+let reviewOnly=false,puzzleGrade=0,reviewIds=new Set();
+const wrap={classList:{toggle(){}},setAttribute(){},children:[],scrollTop:0,set innerHTML(v){this.children=[];}, appendChild(c){this.children.push(c)}};
 const document={createElement:()=>({className:'',innerHTML:'',dataset:{},addEventListener(){}})};
 const $=()=>wrap;
 const tr=(key,v)=> key==='puzzle.mateIn'?'Mate in '+v.moves:key;
@@ -253,8 +254,9 @@ const one=pById.get('puzzle-020');
 assert.equal(JSON.parse(vm.runInContext(`JSON.stringify(puzzleText(PUZZLES.find(p=>p.id==='puzzle-020')))`,ui)).title,en[one.id][0]);
 // Real puzzle move and completion callbacks: a tactic must complete without checkmate.
 const playCtx = vm.createContext({console});
-for (const file of ['chess', 'learning', 'puzzles']) vm.runInContext(js(file),playCtx);
+for (const file of ['chess', 'learning', 'puzzles', 'puzzle_replies', 'puzzle_coach']) vm.runInContext(js(file),playCtx);
 vm.runInContext(`
+const reviewIds=new Set(),markForReview=()=>{},renderPuzzleGoal=()=>{};
 let mode = 'puzzle', cpuThinking = false, selected=null, legalTargets=[], puzzle;
 let game, lastToast='', completedCount=0, saved=0, statusUpdates=0;
 const solvedPuzzles = new Set(), boardEl={classList:{add(){},remove(){}}};

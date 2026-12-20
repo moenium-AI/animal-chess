@@ -825,7 +825,7 @@ const OPENING_REASONING = {
           "黒はe4ポーンを取る権利を失うので、...d6で引き分けを申し出る",
           "e5の白ナイトを追ってから...Nxe4で取り返し、白の早いクイーン攻撃を避けるため"
         ],
-        "explanation": "...d6でe5のナイトを攻撃し、退かせてから...Nxe4でe4ポーンを取り返す。すぐ...Nxe4と取ると、Qe2で黒ナイトがピンされるなど、白からテンポを得る手がある。手順の違いが重要じゃ。"
+        "explanation": "...d6でe5のナイトを攻撃し、退かせてから...Nxe4でe4ポーンを取り返す。すぐに3...Nxe4と取ると4.Qe2が黒ナイトを攻撃する。e5に白ナイトがいるので、まだピンではないよ。4...Nf6なら5.Nc6+でクイーンの利きが通り、チェックをかけながらナイトでd8のクイーンを狙える。"
       },
       "en": {
         "question": "Why does Black insert ...d6 instead of immediately recapturing on e4 after Nxe5?",
@@ -834,7 +834,7 @@ const OPENING_REASONING = {
           "Black permanently loses the right to take the e4-pawn and offers a draw with ...d6",
           "To drive the knight from e5 before ...Nxe4, avoiding early queen pressure"
         ],
-        "explanation": "...d6 first attacks the knight on e5, then ...Nxe4 can recover the pawn after the knight retreats. An immediate ...Nxe4 gives White tactical chances such as Qe2, attacking the pinned knight. Move order matters."
+        "explanation": "...d6 first attacks the knight on e5, then ...Nxe4 can recover the pawn after the knight retreats. After 3...Nxe4 4.Qe2 the knight is attacked but free to move because White’s knight blocks the e-file. On 4...Nf6, 5.Nc6+ uncovers check and attacks the queen on d8."
       },
       "evidence": {
         "line": [

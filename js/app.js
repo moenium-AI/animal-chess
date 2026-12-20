@@ -326,6 +326,7 @@ function renderPosition() {
     div.classList.toggle('selected', selected === sq);
     div.classList.toggle('lastmove', !!lastMove && (lastMove.from === sq || lastMove.to === sq));
     div.classList.toggle('check', inCheck === sq);
+    div.classList.toggle('coach-focus', mode === 'puzzle' && !!puzzle.feedback?.squares.includes(sq));
     div.classList.toggle('hint-sq', hintSquares.includes(sq));
     const target = legalTargets.find((m) => m.to === sq);
     div.classList.toggle('cap-target', !!(target && (target.captured || target.flags.includes('e'))));
@@ -809,10 +810,13 @@ function requestHint() {
   if (mode === 'puzzle') {
     const p = PUZZLES[puzzle.idx];
     if (!p || game.turn() !== p.turn) return;
+    puzzle.feedback = null;
+    markForReview();
     if (!puzzle.hintShown) {
       puzzle.hintShown = true;
       renderPuzzleGoal();
-      toast(puzzleText(p).idea, 6000);
+      renderPosition();
+      toast(puzzleHintText(p), 6000);
       return;
     }
     const cands = puzzleCandidates();
@@ -978,6 +982,22 @@ const PUZZLE_THEME_EN = {
   doublecheck: 'Double check', enpassant: 'En passant', stalemate: 'Avoid stalemate',
   defender: 'Remove the defender', castling: 'Castling', capture: 'Capture with check',
 };
+const reviewIds = PuzzleCoach.restore(PUZZLES);
+let reviewOnly = false, puzzleGrade = 0;
+function markForReview() {
+  puzzle.assisted = true;
+  const id = PUZZLES[puzzle.idx].id;
+  if (!reviewIds.has(id)) {
+    reviewIds.add(id);
+    PuzzleCoach.save(reviewIds);
+    renderPuzzleList();
+  }
+}
+function updatePuzzleFilters() {
+  renderPuzzleCats();
+  renderPuzzleList({ resetScroll: true });
+  updatePuzzleCompletion();
+}
 let puzzleTheme = 'all';
 let puzzleLevel = 'all';   // Filter by mate length. / 詰み手数で絞り込む。
 
@@ -1017,11 +1037,19 @@ function renderPuzzleCats() {
   }
 }
 function puzzleMatchesFilter(p) {
+  if (reviewOnly && !reviewIds.has(p.id)) return false;
+  if (puzzleGrade && p.difficulty !== puzzleGrade) return false;
   if (puzzleTheme !== 'all' && p.theme !== puzzleTheme) return false;
   if (puzzleLevel === 'tactic') return p.objective === 'tactic';
   return puzzleLevel === 'all' || (p.objective !== 'tactic' && p.mateIn === puzzleLevel);
 }
 function renderPuzzleList({ resetScroll = false } = {}) {
+  const review = $('puzzle-review');
+  review.textContent = tr('coach.review', {count:reviewIds.size});
+  review.setAttribute('aria-pressed', String(reviewOnly));
+  review.classList.toggle('active', reviewOnly);
+  $('review-help').classList.toggle('hidden', !reviewOnly);
+  $('puzzle-grade').value = String(puzzleGrade);
   const wrap = $('puzzle-list');
   // Rebuilding the list after a move must not jump back to its first item.
   const scrollTop = resetScroll ? 0 : wrap.scrollTop;
@@ -1033,11 +1061,12 @@ function renderPuzzleList({ resetScroll = false } = {}) {
     const text = puzzleText(p);
     btn.className = 'puzzle-item' + (i === puzzle.idx ? ' active' : '');
     btn.innerHTML = `<span class="badge m${p.mateIn}">${I18N.language === 'en' ? (p.objective === 'tactic' ? tr('puzzle.tactic') : tr('puzzle.mateIn', { moves: p.mateIn })) : `${p.objective === 'tactic' ? '1手課題' : p.mateIn + '手'}`}</span>` +
-      `<span class="puz-name">${puzzleSafeText(text.title)}<span class="puz-theme">${puzzleSafeText(puzzleThemeLabel(p.theme))}</span></span>` +
+      `<span class="puz-name">${puzzleSafeText(text.title)}<span class="puz-theme">${puzzleSafeText(puzzleThemeLabel(p.theme))} · ${tr('coach.grade' + p.difficulty)}</span></span>` +
       `<span class="done">${solvedPuzzles.has(p.id) ? '✅' : ''}</span>`;
     btn.addEventListener('click', () => loadPuzzle(i));
     wrap.appendChild(btn);
   });
+  if (!wrap.children.length) wrap.textContent = tr(reviewOnly && !reviewIds.size ? 'coach.clear' : 'coach.empty');
   wrap.scrollTop = scrollTop;
 }
 
@@ -1045,6 +1074,10 @@ function renderPuzzleList({ resetScroll = false } = {}) {
 // Prefer the active filter, then continue through the remaining catalog when that ends.
 function nextPuzzleAfter(index) {
   if (!Number.isInteger(index) || index < 0 || index >= PUZZLES.length) return null;
+  if (reviewOnly) {
+    const next = PUZZLES.findIndex((p, i) => i > index && puzzleMatchesFilter(p));
+    return next < 0 ? null : {index:next, outsideFilter:false};
+  }
   if (puzzleMatchesFilter(PUZZLES[index])) {
     for (let i = index + 1; i < PUZZLES.length; i++) {
       if (puzzleMatchesFilter(PUZZLES[i]) && !solvedPuzzles.has(PUZZLES[i].id)) return { index: i, outsideFilter: false };
@@ -1067,12 +1100,12 @@ function updatePuzzleCompletion() {
   panel.classList.remove('hidden');
   if (next) {
     const title = puzzleText(PUZZLES[next.index]).title;
-    caption.textContent = tr(next.outsideFilter ? 'puzzle.nextOutsideFilter' : 'puzzle.nextAfter', { title });
+    caption.textContent = tr(reviewOnly ? 'coach.next' : next.outsideFilter ? 'puzzle.nextOutsideFilter' : 'puzzle.nextAfter', { title });
     button.textContent = tr('button.nextPuzzle');
     button.classList.remove('hidden');
     button.disabled = false;
   } else {
-    caption.textContent = tr(solvedPuzzles.size === PUZZLES.length ? 'puzzle.allCompleted' : 'puzzle.noMoreAfter', { count: PUZZLES.length });
+    caption.textContent = reviewOnly ? tr(reviewIds.size ? 'coach.end' : 'coach.clear') : tr(solvedPuzzles.size === PUZZLES.length ? 'puzzle.allCompleted' : 'puzzle.noMoreAfter', { count: PUZZLES.length });
     button.classList.add('hidden');
     button.disabled = true;
   }
@@ -1090,6 +1123,7 @@ function goToNextPuzzle() {
   const next = nextPuzzleAfter(puzzle.idx);
   if (!next) return;
   if (next.outsideFilter) {
+    puzzleGrade = 0;
     puzzleTheme = 'all';
     puzzleLevel = 'all';
     renderPuzzleCats();
@@ -1126,10 +1160,25 @@ function loadPuzzle(i) {
   updatePuzzleCompletion();
   toast(tr('toast.puzzleStart', { title: text.title }));
 }
+function puzzleHintText(p) {
+  if (puzzle.movesLeft === p.mateIn) return puzzleText(p).idea;
+  const move = puzzleCandidates()?.[0];
+  if (!move) return tr('toast.puzzleDataError');
+  const kind = move.san.endsWith('#') ? 'checkHint' : move.san.endsWith('+') ? 'forceHint' : 'quietHint';
+  const role = {k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'}[move.piece];
+  return tr('coach.' + kind, {piece:tr('piece.' + role)});
+}
 function renderPuzzleGoal() {
   const p = PUZZLES[puzzle.idx];
   if (!p) return;
-  $('puzzle-goal').innerHTML = tr(p.objective === 'tactic' ? 'puzzle.tacticGoal' : 'puzzle.goal', { color: colorJa(p.turn), moves: p.mateIn, idea: puzzleSafeText(puzzle.hintShown ? puzzleText(p).idea : tr('puzzle.hintHelp')) });
+  const feedback = puzzle.feedback;
+  $('puzzle-feedback').textContent = feedback
+    ? tr('coach.wrong', feedback) + ' ' + tr('coach.' + feedback.key, feedback) : '';
+  if (puzzle.complete || puzzle.busy) {
+    $('puzzle-goal').textContent = puzzle.complete && puzzle.assisted ? tr('coach.again') : '';
+    return;
+  }
+  $('puzzle-goal').innerHTML = tr(p.objective === 'tactic' ? 'puzzle.tacticGoal' : 'puzzle.goal', { color: colorJa(p.turn), moves: puzzle.movesLeft, idea: puzzleSafeText(puzzle.hintShown ? puzzleHintText(p) : tr('puzzle.hintHelp')) });
 }
 function puzzleCandidates(position = game, remaining = puzzle.movesLeft) {
   try { return Learning.puzzleMoves(PUZZLES[puzzle.idx], position, remaining); }
@@ -1147,15 +1196,20 @@ function puzzleTryMove(moveArg) {
   const hit = cands.find((m) => m.from === moveArg.from && m.to === moveArg.to
     && (!m.promotion || m.promotion === (moveArg.promotion || 'q')));
   if (!hit) {
-    // Legal move, but it does not lead to mate → incorrect. / 合法手だがメイトにつながらない → 不正解。
+    puzzle.feedback = PuzzleCoach.analyze(PUZZLES[puzzle.idx], game.fen(), puzzle.movesLeft, moveArg);
+    if (!puzzle.feedback) return;
+    markForReview();
+    renderPuzzleGoal();
     sBad();
     boardEl.classList.add('shake');
     setTimeout(() => boardEl.classList.remove('shake'), 450);
     selected = null; legalTargets = [];
     renderPosition();
-    toast(tr(PUZZLES[puzzle.idx].objective === 'tactic' ? 'toast.tacticWrong' : 'toast.puzzleWrong'));
+    toast(tr('coach.' + puzzle.feedback.key, puzzle.feedback), 4500);
     return;
   }
+  puzzle.hintShown = false;
+  puzzle.feedback = null;
   applyMove({ from: hit.from, to: hit.to, promotion: hit.promotion });
   if (PUZZLES[puzzle.idx].objective === 'tactic' || game.in_checkmate()) {
     puzzleSolved();
@@ -1163,6 +1217,7 @@ function puzzleTryMove(moveArg) {
   }
   puzzle.movesLeft--;
   puzzle.busy = true;
+  renderPuzzleGoal();
   renderStatus();
   const activePuzzle = puzzle, position = game, fen = game.fen();
   // Prefer a reply with fewer winning continuations. This is not a distance-to-mate ranking.
@@ -1180,12 +1235,15 @@ function puzzleTryMove(moveArg) {
     }
     if (best) applyMove({ from: best.from, to: best.to, promotion: best.promotion });
     puzzle.busy = false;
+    renderPuzzleGoal();
     renderStatus();
   }, 700);
 }
 function puzzleSolved() {
   const activePuzzle = puzzle;
   activePuzzle.complete = true;
+  if (!puzzle.assisted && reviewIds.delete(PUZZLES[puzzle.idx].id)) PuzzleCoach.save(reviewIds);
+  renderPuzzleGoal();
   solvedPuzzles.add(PUZZLES[puzzle.idx].id);
   renderStatus();
   saveSolved();
@@ -1404,6 +1462,8 @@ function goToLessonPuzzles() {
     learnCat, scrollY: window.scrollY,
   };
   updateRelatedLessonReturn();
+  reviewOnly = false;
+  puzzleGrade = 0;
   puzzleTheme = theme;
   puzzleLevel = 'all';
   renderPuzzleCats();
@@ -1988,6 +2048,18 @@ function setupUI() {
 
   // Puzzles. / パズル。
   $('btn-puzzle-retry').addEventListener('click', () => { if (puzzle.idx >= 0) loadPuzzle(puzzle.idx); });
+  $('puzzle-grade').addEventListener('change', event => {
+    puzzleGrade = Number(event.target.value);
+    updatePuzzleFilters();
+  });
+  $('puzzle-review').addEventListener('click', () => {
+    reviewOnly = !reviewOnly;
+    if (reviewOnly) {
+      puzzleGrade = 0;
+      puzzleLevel = puzzleTheme = 'all';
+    }
+    updatePuzzleFilters();
+  });
   $('btn-puzzle-hint').addEventListener('click', requestHint);
   $('btn-puzzle-next').addEventListener('click', goToNextPuzzle);
 

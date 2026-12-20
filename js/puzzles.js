@@ -16,25 +16,29 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-001",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 1
  },
  {
-  "title": "とじたドア",
-  "theme": "backrank",
-  "idea": "クイーンも相手の最終段（ここでは8段目）の詰めに使える。ポーンで塞がれたキングへ横から飛び込む。",
-  "fen": "6k1/5ppp/8/8/8/8/8/3Q2K1 w - - 0 1",
+  "title": "おしろの大移動",
+  "theme": "castling",
+  "idea": "白キングの左右は味方のルークでふさがっている。黒のルークをd8へ運ぶ方法は二つ。キングと一緒に動く手もあるよ。",
+  "fen": "r3k3/8/8/8/8/8/2P1P3/2RKR3 b q - 0 1",
   "mateIn": 1,
-  "turn": "w",
+  "turn": "b",
   "solutions": [
-   "Qd8#"
+   "Rd8#",
+   "O-O-O#"
   ],
   "continuations": {
-   "6k1/5ppp/8/8/8/8/8/3Q2K1 w - - 0 1|1": [
-    "Qd8#"
+   "r3k3/8/8/8/8/8/2P1P3/2RKR3 b q - 0 1|1": [
+    "Rd8#",
+    "O-O-O#"
    ]
   },
-  "id": "puzzle-003",
-  "objective": "mate"
+  "id": "mate-long-castle",
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "title": "よこどりメイト",
@@ -52,7 +56,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-004",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 1
  },
  {
   "title": "ななめのすきま",
@@ -70,7 +75,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-007",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "title": "ななめラインのひみつ",
@@ -90,7 +96,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-008",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "title": "すみっこでつかまえた",
@@ -108,7 +115,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-010",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 1
  },
  {
   "title": "クイーンのごあいさつ",
@@ -126,7 +134,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-012",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 1
  },
  {
   "title": "おしろのうえのクイーン",
@@ -144,25 +153,27 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-013",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 1
  },
  {
-  "title": "とおくからのおうて",
-  "theme": "endgame",
-  "idea": "クイーンは遠くからでもキングの逃げ道を全部消せる。味方のキングとはさめば、離れていても安全に詰む。",
-  "fen": "6k1/8/6K1/8/8/8/8/3Q4 w - - 0 1",
+  "title": "すれちがったら、あらふしぎ",
+  "theme": "enpassant",
+  "idea": "黒は今、d7からd5へ進んだよ。特殊な取り方で5段目からポーンを一度に2枚消して、a5のルークの道を開こう。",
+  "fen": "8/5K2/7p/R2pP2k/6pp/8/8/8 w - d6 0 2",
   "mateIn": 1,
   "turn": "w",
   "solutions": [
-   "Qd8#"
+   "exd6#"
   ],
   "continuations": {
-   "6k1/8/6K1/8/8/8/8/3Q4 w - - 0 1|1": [
-    "Qd8#"
+   "8/5K2/7p/R2pP2k/6pp/8/8/8 w - d6 0 2|1": [
+    "exd6#"
    ]
   },
-  "id": "puzzle-014",
-  "objective": "mate"
+  "id": "mate-en-passant-ray",
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "title": "アラビアのわな",
@@ -180,7 +191,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-016",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "title": "ローラーさくせん",
@@ -198,7 +210,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-017",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 1
  },
  {
   "title": "がくしゃのメイト",
@@ -216,7 +229,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-020",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "title": "さいそくのメイト",
@@ -234,7 +248,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-021",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 1
  },
  {
   "title": "りょうそでのキング",
@@ -252,7 +267,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-009",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "title": "コーナーのおうさま",
@@ -276,7 +292,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-022",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "title": "もぐりこみメイト",
@@ -294,7 +311,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-015",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 1
  },
  {
   "title": "そらのてっぺんから",
@@ -312,7 +330,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-025",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "title": "ルークの支え",
@@ -334,7 +353,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-026",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "title": "ナイトとクイーン",
@@ -352,7 +372,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-027",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "id": "mate-pawn-promotion-mate",
@@ -372,7 +393,8 @@ const PUZZLES = [
     "c8=R#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 1
  },
  {
   "id": "mate-bishop-corner-mate",
@@ -390,11 +412,12 @@ const PUZZLES = [
     "Bf6#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "id": "mate-pawn-capture-mate",
-  "title": "ひよこのひとくち",
+  "title": "ちいさなひとくち",
   "theme": "support",
   "idea": "ポーンで駒を取りながらチェック。ナイトとルークがキングの逃げ道を守る。",
   "fen": "7k/4N1rp/5P2/8/8/8/8/K5R1 w - - 0 1",
@@ -408,7 +431,8 @@ const PUZZLES = [
     "fxg7#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "id": "mate-queen-knight-cover",
@@ -426,7 +450,8 @@ const PUZZLES = [
     "Qf7#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "id": "mate-rook-bishop-wall",
@@ -444,7 +469,8 @@ const PUZZLES = [
     "Rf8#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "id": "mate-rook-knight-coordination",
@@ -462,7 +488,8 @@ const PUZZLES = [
     "Rf8#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
   "id": "mate-two-bishops-king",
@@ -480,7 +507,8 @@ const PUZZLES = [
     "Kb6#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "id": "mate-two-knights-final",
@@ -498,7 +526,8 @@ const PUZZLES = [
     "Ne6#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "title": "おうさまのおてつだい",
@@ -524,7 +553,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-028",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 1
  },
  {
   "title": "ルークのまちて",
@@ -545,7 +575,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-029",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "title": "はしごをのぼって",
@@ -571,38 +602,30 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-030",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 2
  },
  {
-  "title": "ツインタワーさくせん",
-  "theme": "ladder",
-  "idea": "離れた場所からでも、二枚のルークがあれば階段で確実に端まで追い詰められる。",
-  "fen": "7k/8/8/8/8/8/R7/1R5K w - - 0 1",
+  "title": "ぎゅうぎゅうのおしろ",
+  "theme": "smother",
+  "idea": "黒のルークをg8に誘い込むチェックを探そう。黒キングが味方の駒に囲まれたら、飛び越せる駒の出番だよ。",
+  "fen": "5r1k/6pp/7N/8/2Q5/8/8/K7 w - - 0 1",
   "mateIn": 2,
   "turn": "w",
   "solutions": [
-   "Ra7",
-   "Rb7",
-   "Rg1"
+   "Qg8+"
   ],
   "continuations": {
-   "7k/8/8/8/8/8/R7/1R5K w - - 0 1|2": [
-    "Ra7",
-    "Rb7",
-    "Rg1"
+   "5r1k/6pp/7N/8/2Q5/8/8/K7 w - - 0 1|2": [
+    "Qg8+"
    ],
-   "6k1/R7/8/8/8/8/8/1R5K w - - 2 2|1": [
-    "Rb8#"
-   ],
-   "6k1/1R6/8/8/8/8/R7/7K w - - 2 2|1": [
-    "Ra8#"
-   ],
-   "8/7k/8/8/8/8/R7/6RK w - - 2 2|1": [
-    "Rh2#"
+   "6rk/6pp/7N/8/8/8/8/K7 w - - 0 2|1": [
+    "Nf7#"
    ]
   },
-  "id": "puzzle-031",
-  "objective": "mate"
+  "id": "mate-smother-sacrifice",
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "title": "はしへおいこめ",
@@ -640,7 +663,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-033",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "title": "クイーンのプレゼント",
@@ -661,7 +685,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-034",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "id": "mate-rook-endgame-anticipate",
@@ -682,7 +707,8 @@ const PUZZLES = [
     "Rb1#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "id": "mate-bishop-rook-prep",
@@ -718,7 +744,8 @@ const PUZZLES = [
     "Rb8#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 3
  },
  {
   "id": "mate-queen-knight-endgame",
@@ -742,7 +769,8 @@ const PUZZLES = [
     "Qd8#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 4
  },
  {
   "id": "mate-queen-rook-zug",
@@ -773,7 +801,8 @@ const PUZZLES = [
     "Qh8#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 4
  },
  {
   "title": "ルークのメイトへ、あと一歩",
@@ -810,7 +839,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-035",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 4
  },
  {
   "title": "とおいかいだん",
@@ -1018,7 +1048,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-036",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 4
  },
  {
   "title": "クイーンのつめ",
@@ -1156,7 +1187,8 @@ const PUZZLES = [
    ]
   },
   "id": "puzzle-037",
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 4
  },
  {
   "id": "mate-queen-three-step",
@@ -1259,7 +1291,8 @@ const PUZZLES = [
     "Kf3"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 4
  },
  {
   "id": "mate-bishop-rook-three-step",
@@ -1298,7 +1331,8 @@ const PUZZLES = [
     "Rf8#"
    ]
   },
-  "objective": "mate"
+  "objective": "mate",
+  "difficulty": 4
  },
  {
   "id": "tactic-discovered-attack",
@@ -1316,7 +1350,8 @@ const PUZZLES = [
    "4q1k1/8/6p1/8/4B3/8/8/4R1K1 w - - 0 1|1": [
     "Bd5+"
    ]
-  }
+  },
+  "difficulty": 2
  },
  {
   "id": "tactic-double-check",
@@ -1336,7 +1371,8 @@ const PUZZLES = [
     "Bg6+",
     "Bc6+"
    ]
-  }
+  },
+  "difficulty": 2
  },
  {
   "id": "tactic-en-passant",
@@ -1354,7 +1390,8 @@ const PUZZLES = [
    "6k1/8/8/3pP3/8/8/8/6K1 w - d6 0 1|1": [
     "exd6"
    ]
-  }
+  },
+  "difficulty": 1
  },
  {
   "id": "tactic-bishop-double-attack",
@@ -1372,7 +1409,8 @@ const PUZZLES = [
    "8/4q2k/7B/8/5P1r/8/6Q1/1K6 w - - 0 1|1": [
     "Bg5"
    ]
-  }
+  },
+  "difficulty": 2
  },
  {
   "id": "tactic-knight-queen-fork",
@@ -1390,14 +1428,15 @@ const PUZZLES = [
    "3q3k/8/8/4N3/8/8/8/6K1 w - - 0 1|1": [
     "Nf7+"
    ]
-  }
+  },
+  "difficulty": 1
  },
  {
-  "id": "tactic-knight-rook-fork",
-  "title": "おうまさんのよりみち",
+  "id": "tactic-fork-pinned-pawn",
+  "title": "こわくないもん！",
   "theme": "fork",
-  "idea": "ナイトでチェックをかけ、ルークにも二重攻撃をかけよう。f6からh7とd7を同時にねらう。",
-  "fen": "8/3r3k/8/8/4N3/8/8/6K1 w - - 0 1",
+  "idea": "g1のルークがg7のポーンをピンしているよ。ポーンに取られそうなマスから、ナイトでチェックとルーク取りをかけよう。",
+  "fen": "6k1/3r2p1/8/8/4N3/8/8/K5R1 w - - 0 1",
   "mateIn": 1,
   "objective": "tactic",
   "turn": "w",
@@ -1405,10 +1444,11 @@ const PUZZLES = [
    "Nf6+"
   ],
   "continuations": {
-   "8/3r3k/8/8/4N3/8/8/6K1 w - - 0 1|1": [
+   "6k1/3r2p1/8/8/4N3/8/8/K5R1 w - - 0 1|1": [
     "Nf6+"
    ]
-  }
+  },
+  "difficulty": 3
  },
  {
   "id": "tactic-pawn-fork",
@@ -1426,7 +1466,8 @@ const PUZZLES = [
    "7k/8/3r1r2/8/4P3/8/8/6K1 w - - 0 1|1": [
     "e5"
    ]
-  }
+  },
+  "difficulty": 1
  },
  {
   "id": "tactic-absolute-pin",
@@ -1444,7 +1485,8 @@ const PUZZLES = [
    "4k3/4n3/8/8/8/8/8/R5K1 w - - 0 1|1": [
     "Re1"
    ]
-  }
+  },
+  "difficulty": 1
  },
  {
   "id": "tactic-relative-pin",
@@ -1462,11 +1504,12 @@ const PUZZLES = [
    "7k/8/2q5/3n4/8/8/8/5BK1 w - - 0 1|1": [
     "Bg2"
    ]
-  }
+  },
+  "difficulty": 2
  },
  {
   "id": "tactic-knight-underpromotion",
-  "title": "ひよこ、おうまさんになる",
+  "title": "まさかの大へんしん",
   "theme": "promotion",
   "idea": "c8でクイーンではなくナイトに昇格しよう。e7のキングをチェックしながらa7のルークをねらう。c1のルークが昇格するポーンを支えている。",
   "fen": "8/r1P1k3/8/8/8/8/8/2R3K1 w - - 0 1",
@@ -1480,11 +1523,12 @@ const PUZZLES = [
    "8/r1P1k3/8/8/8/8/8/2R3K1 w - - 0 1|1": [
     "c8=N+"
    ]
-  }
+  },
+  "difficulty": 3
  },
  {
   "id": "tactic-promotion",
-  "title": "ひよこのおめかし",
+  "title": "きょうはおめかし",
   "theme": "promotion",
   "idea": "ポーンを最終段へ進め、クイーンに昇格しよう。新しいクイーンでそのままチェックもできる。",
   "fen": "7k/P7/8/8/8/8/6K1/8 w - - 0 1",
@@ -1498,7 +1542,8 @@ const PUZZLES = [
    "7k/P7/8/8/8/8/6K1/8 w - - 0 1|1": [
     "a8=Q+"
    ]
-  }
+  },
+  "difficulty": 1
  },
  {
   "id": "tactic-rook-skewer",
@@ -1516,7 +1561,8 @@ const PUZZLES = [
    "2q5/2k5/8/R7/8/8/8/6K1 w - - 0 1|1": [
     "Rc5+"
    ]
-  }
+  },
+  "difficulty": 1
  },
  {
   "id": "tactic-rook-underpromotion",
@@ -1534,25 +1580,27 @@ const PUZZLES = [
    "8/k1P5/2K5/8/8/8/8/8 w - - 0 1|1": [
     "c8=R"
    ]
-  }
+  },
+  "difficulty": 4
  },
  {
-  "id": "tactic-fork-knight-queen",
-  "title": "ふたりにごあいさつ",
+  "id": "tactic-fork-remove-guard",
+  "title": "おうまさんの一石二鳥",
   "theme": "fork",
-  "idea": "ナイトでチェックをかけながら、次にクイーンを狙うマスへ動こう。",
-  "fen": "8/5k2/8/1q6/2N5/8/8/7K w - - 0 1",
+  "idea": "b5のクイーンを守る黒ナイトに注目。白ナイトで守り駒を取りながら、チェックとクイーン取りをかけよう。",
+  "fen": "8/5k2/3n4/1q6/2N5/8/8/7K w - - 0 1",
   "mateIn": 1,
   "turn": "w",
   "solutions": [
-   "Nd6+"
+   "Nxd6+"
   ],
   "continuations": {
-   "8/5k2/8/1q6/2N5/8/8/7K w - - 0 1|1": [
-    "Nd6+"
+   "8/5k2/3n4/1q6/2N5/8/8/7K w - - 0 1|1": [
+    "Nxd6+"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-fork-knight-rooks",
@@ -1570,7 +1618,8 @@ const PUZZLES = [
     "Nf5"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 2
  },
  {
   "id": "tactic-fork-rook-minors",
@@ -1588,7 +1637,8 @@ const PUZZLES = [
     "Rd4"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 2
  },
  {
   "id": "tactic-fork-queen-minors",
@@ -1610,7 +1660,8 @@ const PUZZLES = [
     "Qh4+"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-fork-pawn-major",
@@ -1628,7 +1679,8 @@ const PUZZLES = [
     "d5"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-fork-bishop-minors",
@@ -1646,7 +1698,8 @@ const PUZZLES = [
     "Bf6"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 2
  },
  {
   "id": "tactic-pin-queen-king",
@@ -1664,7 +1717,8 @@ const PUZZLES = [
     "Rg5"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-pin-bishop-knight",
@@ -1682,7 +1736,8 @@ const PUZZLES = [
     "Be4"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 2
  },
  {
   "id": "tactic-pin-queen-knight",
@@ -1704,29 +1759,31 @@ const PUZZLES = [
     "Qc3"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-pin-bishop-relative",
   "title": "おしろのうしろのおきさきさま",
   "theme": "pin",
-  "idea": "ルークの奥にクイーンがいる。ビショップを動かして長い斜めのピンを作ろう。",
-  "fen": "3q4/k3r3/8/8/8/8/6NK/2B5 w - - 0 1",
+  "idea": "h4のポーンが守るマスにビショップを出そう。e7のルークと奥のクイーンを一直線に狙えるよ。ルークが動いてチェックをかけてくる可能性も考えてね。",
+  "fen": "3q4/k3r3/8/8/2Q4P/8/6P1/2B3K1 w - - 0 1",
   "mateIn": 1,
   "turn": "w",
   "solutions": [
    "Bg5"
   ],
   "continuations": {
-   "3q4/k3r3/8/8/8/8/6NK/2B5 w - - 0 1|1": [
+   "3q4/k3r3/8/8/2Q4P/8/6P1/2B3K1 w - - 0 1|1": [
     "Bg5"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-pin-rook-relative",
-  "title": "ふくろうさんのうしろには",
+  "title": "うしろにいるのはだあれ？",
   "theme": "pin",
   "idea": "ルークをf2へ動かし、ビショップの奥にいるクイーンを一直線にねらおう。d1の味方クイーンが反撃に備えている。",
   "fen": "5q1k/8/8/5b2/8/8/R5K1/3Q4 w - - 0 1",
@@ -1740,7 +1797,8 @@ const PUZZLES = [
     "Rf2"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-skewer-bishop-king",
@@ -1758,25 +1816,27 @@ const PUZZLES = [
     "Bc4+"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 2
  },
  {
-  "id": "tactic-skewer-rook-queen",
-  "title": "おうさまのかくしもの",
+  "id": "tactic-skewer-king-support",
+  "title": "おうさまがついてるよ",
   "theme": "skewer",
-  "idea": "ルークでキングへチェックし、その奥のクイーンも狙おう。",
-  "fen": "4q3/4k3/8/R7/8/8/8/K7 w - - 0 1",
+  "idea": "白キングの守りを使えば、黒キングのすぐ隣でナイトを取れるよ。ルークでチェックをかけ、その奥のクイーンをねらおう。",
+  "fen": "8/8/8/4nk1q/3K4/8/8/4R3 w - - 0 1",
   "mateIn": 1,
   "turn": "w",
   "solutions": [
-   "Re5+"
+   "Rxe5+"
   ],
   "continuations": {
-   "4q3/4k3/8/R7/8/8/8/K7 w - - 0 1|1": [
-    "Re5+"
+   "8/8/8/4nk1q/3K4/8/8/4R3 w - - 0 1|1": [
+    "Rxe5+"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-discovery-knight-queen",
@@ -1796,11 +1856,12 @@ const PUZZLES = [
     "Ng5+"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-discovery-pawn-bishop",
-  "title": "ひよこがあけたまど",
+  "title": "ひとあしでひらくまど",
   "theme": "discovery",
   "idea": "ポーンを前進させ、奥のビショップから相手ルークへの線を開こう。",
   "fen": "7k/6r1/8/8/3P4/8/1B6/K7 w - - 0 1",
@@ -1814,7 +1875,8 @@ const PUZZLES = [
     "d5"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 2
  },
  {
   "id": "tactic-defender-bishop",
@@ -1832,7 +1894,8 @@ const PUZZLES = [
     "Bxe6"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-defender-pawn",
@@ -1850,11 +1913,12 @@ const PUZZLES = [
     "gxf5"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 2
  },
  {
   "id": "tactic-defender-bishop-2",
-  "title": "ふくろうさんにごようじん",
+  "title": "ななめの見張り番",
   "theme": "defender",
   "idea": "g4の黒ビショップがd7のルークを守っている。a4の白ビショップはすでにルークを狙っているので、まず守りのビショップを取り除こう。",
   "fen": "6k1/3r4/8/8/B5b1/7P/8/1K6 w - - 0 1",
@@ -1868,7 +1932,8 @@ const PUZZLES = [
     "hxg4"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-doublecheck-knight",
@@ -1888,7 +1953,8 @@ const PUZZLES = [
     "Nc6+"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
   "id": "tactic-promotion-capture-check",
@@ -1906,7 +1972,8 @@ const PUZZLES = [
     "bxa8=Q+"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 2
  },
  {
   "id": "tactic-castling-kingside",
@@ -1924,7 +1991,8 @@ const PUZZLES = [
     "O-O"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 1
  },
  {
   "id": "tactic-rook-capture-check",
@@ -1942,11 +2010,12 @@ const PUZZLES = [
     "Rxh8+"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 1
  },
  {
   "id": "tactic-bishop-sacrifice-check",
-  "title": "ふくろうさんのいただきます",
+  "title": "ななめから失礼します！",
   "theme": "support",
   "idea": "ナイトに守られたビショップでh7のポーンを取り、チェックをかけよう。",
   "fen": "6k1/7p/8/6N1/8/3B4/8/6K1 w - - 0 1",
@@ -1960,7 +2029,8 @@ const PUZZLES = [
     "Bxh7+"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 2
  },
  {
   "id": "tactic-promotion-knight-majors",
@@ -1978,24 +2048,26 @@ const PUZZLES = [
     "g8=N+"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  },
  {
-  "id": "tactic-pin-bishop-king-2",
-  "title": "おしろのかげのおうさま",
+  "id": "tactic-pin-stop-mate",
+  "title": "ぎりぎりのとおせんぼ",
   "theme": "pin",
-  "idea": "b1のビショップをe4へ出すと、c6のルークがb7のキングにピンされる。斜めラインを新しく開く練習じゃ。",
-  "fen": "8/1k6/2r5/8/8/8/K7/1B6 w - - 0 1",
+  "idea": "黒は次にRc1#をねらっているよ。ビショップでc6のルークを黒キングにピンして、動けなくしよう。",
+  "fen": "8/1k6/2r5/5B2/8/8/6PP/7K w - - 0 1",
   "mateIn": 1,
   "turn": "w",
   "solutions": [
    "Be4"
   ],
   "continuations": {
-   "8/1k6/2r5/8/8/8/K7/1B6 w - - 0 1|1": [
+   "8/1k6/2r5/5B2/8/8/6PP/7K w - - 0 1|1": [
     "Be4"
    ]
   },
-  "objective": "tactic"
+  "objective": "tactic",
+  "difficulty": 3
  }
 ];

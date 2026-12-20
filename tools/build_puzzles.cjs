@@ -17,6 +17,7 @@ for(const entry of catalog.puzzles){
   assert.ok(!fens.has(entry.fen),`Duplicate FEN: ${entry.id}`);
   assert.ok(['mate','tactic'].includes(entry.objective));
   assert.ok(Number.isInteger(entry.mateIn)&&entry.mateIn>=1&&entry.mateIn<=3);
+  assert.ok(Number.isInteger(entry.difficulty) && entry.difficulty >= 1 && entry.difficulty <= 4, entry.id);
   assert.ok(Array.isArray(entry.solutions)&&entry.solutions.length>0);
   assert.ok(entry.en?.title && entry.en?.idea);
   ids.add(entry.id);fens.add(entry.fen);

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const context = vm.createContext({ assert, console });
-for (const file of ['chess', 'learning', 'puzzles']) {
+for (const file of ['chess', 'learning', 'puzzles', 'puzzle_replies', 'puzzle_coach']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', file + '.js'), 'utf8'), context);
 }
 const app = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8');
@@ -24,6 +24,7 @@ const I18N = {language:'en'}, isIllustrated = () => true;
 const tr = key => key, pieceName = () => 'piece', explainHintMove = () => '';
 const renderStatus = () => renders++, renderPosition = () => renders++;
 const renderAll = () => renders++, renderPuzzleGoal = () => renders++;
+const markForReview=()=>{};
 const toast = () => notices++, sBad = () => {}, puzzleSolved = () => {};
 const boardEl = {classList:{add(){}, remove(){}}};
 const setTimeout = cb => { timer = cb; };

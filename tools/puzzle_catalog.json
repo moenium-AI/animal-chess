@@ -22,29 +22,33 @@
       "en": {
         "title": "Hello from the Back Rank",
         "idea": "The pawns in front of the king remove its escape squares. Invade the back rank with the rook!"
-      }
+      },
+      "difficulty": 1
     },
     {
-      "title": "とじたドア",
-      "theme": "backrank",
-      "idea": "クイーンも相手の最終段（ここでは8段目）の詰めに使える。ポーンで塞がれたキングへ横から飛び込む。",
-      "fen": "6k1/5ppp/8/8/8/8/8/3Q2K1 w - - 0 1",
+      "title": "おしろの大移動",
+      "theme": "castling",
+      "idea": "白キングの左右は味方のルークでふさがっている。黒のルークをd8へ運ぶ方法は二つ。キングと一緒に動く手もあるよ。",
+      "fen": "r3k3/8/8/8/8/8/2P1P3/2RKR3 b q - 0 1",
       "mateIn": 1,
-      "turn": "w",
+      "turn": "b",
       "solutions": [
-        "Qd8#"
+        "Rd8#",
+        "O-O-O#"
       ],
       "continuations": {
-        "6k1/5ppp/8/8/8/8/8/3Q2K1 w - - 0 1|1": [
-          "Qd8#"
+        "r3k3/8/8/8/8/8/2P1P3/2RKR3 b q - 0 1|1": [
+          "Rd8#",
+          "O-O-O#"
         ]
       },
-      "id": "puzzle-003",
+      "id": "mate-long-castle",
       "objective": "mate",
       "en": {
-        "title": "The Closed Door",
-        "idea": "The queen can also finish a back-rank attack. Enter from the side against the king boxed in by pawns."
-      }
+        "title": "The Great Castle Shuffle",
+        "idea": "White’s own rooks block both sides of the king. Black has two ways to bring the rook to d8. One moves the king as well."
+      },
+      "difficulty": 3
     },
     {
       "title": "よこどりメイト",
@@ -66,7 +70,8 @@
       "en": {
         "title": "Side Capture Mate",
         "idea": "When a defending rook faces your rook, capture it. The capture opens a back-rank mate."
-      }
+      },
+      "difficulty": 1
     },
     {
       "title": "ななめのすきま",
@@ -88,7 +93,8 @@
       "en": {
         "title": "A Diagonal Gap",
         "idea": "Combine the bishop diagonal with the queen. First seal the king’s diagonal escapes, then finish the attack."
-      }
+      },
+      "difficulty": 2
     },
     {
       "title": "ななめラインのひみつ",
@@ -112,7 +118,8 @@
       "en": {
         "title": "The Hidden Diagonal",
         "idea": "The distant bishop covers an escape square. The queen can mate either along the eighth rank or on a long diagonal."
-      }
+      },
+      "difficulty": 3
     },
     {
       "title": "すみっこでつかまえた",
@@ -134,7 +141,8 @@
       "en": {
         "title": "Caught in the Corner",
         "idea": "The basic king-and-rook finish: use your king to remove escapes and the rook to seal the last rank."
-      }
+      },
+      "difficulty": 1
     },
     {
       "title": "クイーンのごあいさつ",
@@ -156,7 +164,8 @@
       "en": {
         "title": "The Queen’s Greeting",
         "idea": "The king-and-queen finish: when the queen moves next to the king, your own king must protect it."
-      }
+      },
+      "difficulty": 1
     },
     {
       "title": "おしろのうえのクイーン",
@@ -178,29 +187,31 @@
       "en": {
         "title": "The Queen on the Castle",
         "idea": "Your king controls the enemy king’s escape squares. Coordinate king and queen to cover the rest and deliver mate."
-      }
+      },
+      "difficulty": 1
     },
     {
-      "title": "とおくからのおうて",
-      "theme": "endgame",
-      "idea": "クイーンは遠くからでもキングの逃げ道を全部消せる。味方のキングとはさめば、離れていても安全に詰む。",
-      "fen": "6k1/8/6K1/8/8/8/8/3Q4 w - - 0 1",
+      "title": "すれちがったら、あらふしぎ",
+      "theme": "enpassant",
+      "idea": "黒は今、d7からd5へ進んだよ。特殊な取り方で5段目からポーンを一度に2枚消して、a5のルークの道を開こう。",
+      "fen": "8/5K2/7p/R2pP2k/6pp/8/8/8 w - d6 0 2",
       "mateIn": 1,
       "turn": "w",
       "solutions": [
-        "Qd8#"
+        "exd6#"
       ],
       "continuations": {
-        "6k1/8/6K1/8/8/8/8/3Q4 w - - 0 1|1": [
-          "Qd8#"
+        "8/5K2/7p/R2pP2k/6pp/8/8/8 w - d6 0 2|1": [
+          "exd6#"
         ]
       },
-      "id": "puzzle-014",
+      "id": "mate-en-passant-ray",
       "objective": "mate",
       "en": {
-        "title": "Check from Afar",
-        "idea": "The queen can remove every escape from a distance. Box the king in with your king and the finish is safe."
-      }
+        "title": "Now You See Them…",
+        "idea": "Black just played d7–d5. Find the special capture that clears both pawns off the fifth rank and opens the rook’s path from a5."
+      },
+      "difficulty": 3
     },
     {
       "title": "アラビアのわな",
@@ -222,7 +233,8 @@
       "en": {
         "title": "The Arabian Trap",
         "idea": "Rook and knight coordinate for an Arabian mate. A cornered king is mated when the knight removes its escape."
-      }
+      },
+      "difficulty": 2
     },
     {
       "title": "ローラーさくせん",
@@ -244,7 +256,8 @@
       "en": {
         "title": "The Rook Roller",
         "idea": "The two-rook ladder: one rook seals an escape rank while the other gives check."
-      }
+      },
+      "difficulty": 1
     },
     {
       "title": "がくしゃのメイト",
@@ -266,7 +279,8 @@
       "en": {
         "title": "Scholar’s Mate",
         "idea": "Scholar’s Mate is the mating pattern reached on White’s fourth move. Find the final move here; the black king alone defends f7."
-      }
+      },
+      "difficulty": 2
     },
     {
       "title": "さいそくのメイト",
@@ -288,7 +302,8 @@
       "en": {
         "title": "The Fastest Mate",
         "idea": "Fool’s Mate is the fastest checkmate. Carelessly opening the diagonals around the king can allow mate in two moves."
-      }
+      },
+      "difficulty": 1
     },
     {
       "title": "りょうそでのキング",
@@ -310,7 +325,8 @@
       "en": {
         "title": "The King with Epaulettes",
         "idea": "The black king’s own rooks block both sides. Find the queen move that covers the remaining exits in an epaulette mate."
-      }
+      },
+      "difficulty": 2
     },
     {
       "title": "コーナーのおうさま",
@@ -338,7 +354,8 @@
       "en": {
         "title": "The Corner King",
         "idea": "Your king restricts escapes. Both a queen move beside the enemy king and a long-range queen move along a rank can mate."
-      }
+      },
+      "difficulty": 3
     },
     {
       "title": "もぐりこみメイト",
@@ -360,7 +377,8 @@
       "en": {
         "title": "Knight in the Corner",
         "idea": "The knight slips into the king’s shelter. A king surrounded by its own pieces is vulnerable to a knight check."
-      }
+      },
+      "difficulty": 1
     },
     {
       "title": "そらのてっぺんから",
@@ -382,7 +400,8 @@
       "en": {
         "title": "From the Sky",
         "idea": "A pawn can support the queen next to the king, making the checking queen untouchable."
-      }
+      },
+      "difficulty": 2
     },
     {
       "title": "ルークの支え",
@@ -408,7 +427,8 @@
       "en": {
         "title": "Rook Support",
         "idea": "The rook on the seventh rank protects g7. Look for both a supported close-up queen mate and long-range queen mates along the eighth rank."
-      }
+      },
+      "difficulty": 2
     },
     {
       "title": "ナイトとクイーン",
@@ -430,7 +450,8 @@
       "en": {
         "title": "Knight and Queen",
         "idea": "The knight watches h7 and g8, supporting the queen. Use the supported check to finish the cornered king."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "mate-pawn-promotion-mate",
@@ -454,7 +475,8 @@
       "en": {
         "title": "Magic on the Last Square",
         "idea": "Advance the pawn to the last rank. Which promotions checkmate the cornered king?"
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "mate-bishop-corner-mate",
@@ -476,11 +498,12 @@
       "en": {
         "title": "Knock on the Diagonal Door",
         "idea": "Check along the bishop diagonal; the rook controls the escape file."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "mate-pawn-capture-mate",
-      "title": "ひよこのひとくち",
+      "title": "ちいさなひとくち",
       "theme": "support",
       "idea": "ポーンで駒を取りながらチェック。ナイトとルークがキングの逃げ道を守る。",
       "fen": "7k/4N1rp/5P2/8/8/8/8/K5R1 w - - 0 1",
@@ -496,9 +519,10 @@
       },
       "objective": "mate",
       "en": {
-        "title": "A Little Bite for the Chick",
+        "title": "One Little Bite",
         "idea": "Capture with the pawn to give check; the knight and rook cover the exits."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "mate-queen-knight-cover",
@@ -520,7 +544,8 @@
       "en": {
         "title": "The Pony Blocks the Way",
         "idea": "Notice which escape squares the knight controls, then find the queen mate."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "mate-rook-bishop-wall",
@@ -542,7 +567,8 @@
       "en": {
         "title": "A Castle with No Way Out",
         "idea": "Combine the bishop’s control with a rook check on the back rank."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "mate-rook-knight-coordination",
@@ -564,7 +590,8 @@
       "en": {
         "title": "The Pony's Ambush",
         "idea": "The knight covers the a7 escape square while White’s king controls b7 and c7. Find the rook's finishing check."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "mate-two-bishops-king",
@@ -586,7 +613,8 @@
       "en": {
         "title": "A Little Room, Your Majesty",
         "idea": "Your king blocks a bishop diagonal. Move it to reveal a discovered checkmate."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "mate-two-knights-final",
@@ -608,7 +636,8 @@
       "en": {
         "title": "The Twin Ponies",
         "idea": "The two knights cover the exits. Deliver the finishing knight check."
-      }
+      },
+      "difficulty": 3
     },
     {
       "title": "おうさまのおてつだい",
@@ -638,7 +667,8 @@
       "en": {
         "title": "The King Helps",
         "idea": "A king-and-rook finish. Bring your king close first and drive the enemy king onto an edge square."
-      }
+      },
+      "difficulty": 1
     },
     {
       "title": "ルークのまちて",
@@ -663,7 +693,8 @@
       "en": {
         "title": "A Waiting Rook Move",
         "idea": "Your king already controls the escapes. Make a waiting rook move, let the enemy king move, then mate along the back rank."
-      }
+      },
+      "difficulty": 3
     },
     {
       "title": "はしごをのぼって",
@@ -693,42 +724,34 @@
       "en": {
         "title": "Climb the Ladder",
         "idea": "Use two rooks to drive the king up one rank at a time: seal a rank, then alternate checks."
-      }
+      },
+      "difficulty": 2
     },
     {
-      "title": "ツインタワーさくせん",
-      "theme": "ladder",
-      "idea": "離れた場所からでも、二枚のルークがあれば階段で確実に端まで追い詰められる。",
-      "fen": "7k/8/8/8/8/8/R7/1R5K w - - 0 1",
+      "title": "ぎゅうぎゅうのおしろ",
+      "theme": "smother",
+      "idea": "黒のルークをg8に誘い込むチェックを探そう。黒キングが味方の駒に囲まれたら、飛び越せる駒の出番だよ。",
+      "fen": "5r1k/6pp/7N/8/2Q5/8/8/K7 w - - 0 1",
       "mateIn": 2,
       "turn": "w",
       "solutions": [
-        "Ra7",
-        "Rb7",
-        "Rg1"
+        "Qg8+"
       ],
       "continuations": {
-        "7k/8/8/8/8/8/R7/1R5K w - - 0 1|2": [
-          "Ra7",
-          "Rb7",
-          "Rg1"
+        "5r1k/6pp/7N/8/2Q5/8/8/K7 w - - 0 1|2": [
+          "Qg8+"
         ],
-        "6k1/R7/8/8/8/8/8/1R5K w - - 2 2|1": [
-          "Rb8#"
-        ],
-        "6k1/1R6/8/8/8/8/R7/7K w - - 2 2|1": [
-          "Ra8#"
-        ],
-        "8/7k/8/8/8/8/R7/6RK w - - 2 2|1": [
-          "Rh2#"
+        "6rk/6pp/7N/8/8/8/8/K7 w - - 0 2|1": [
+          "Nf7#"
         ]
       },
-      "id": "puzzle-031",
+      "id": "mate-smother-sacrifice",
       "objective": "mate",
       "en": {
-        "title": "Twin-Tower Plan",
-        "idea": "Even from far apart, two rooks can build a ladder and drive the king to the edge."
-      }
+        "title": "No Room at the Castle",
+        "idea": "Force the rook onto g8 with check. Once the king is boxed in by its own pieces, use the piece that can jump."
+      },
+      "difficulty": 3
     },
     {
       "title": "はしへおいこめ",
@@ -770,7 +793,8 @@
       "en": {
         "title": "Drive to the Edge",
         "idea": "Coordinate queen and king. Remove the escapes first, then finish with a protected queen check."
-      }
+      },
+      "difficulty": 3
     },
     {
       "title": "クイーンのプレゼント",
@@ -795,7 +819,8 @@
       "en": {
         "title": "The Queen Gift",
         "idea": "If mate is visible, a queen sacrifice can be worthwhile. Remove the defender and follow through with the mating net."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "mate-rook-endgame-anticipate",
@@ -820,7 +845,8 @@
       "en": {
         "title": "One More Step, Your Majesty",
         "idea": "Use your king to prepare an unavoidable rook mate on the next turn."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "mate-bishop-rook-prep",
@@ -860,7 +886,8 @@
       "en": {
         "title": "Lock the Diagonal Door",
         "idea": "First restrict escapes with the bishop, then mate with the rook."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "mate-queen-knight-endgame",
@@ -888,7 +915,8 @@
       "en": {
         "title": "A Royal Pony Walk",
         "idea": "White's king blocks the queen's diagonal. Move the king to clear it, while the knight guards Black's escape on e8."
-      }
+      },
+      "difficulty": 4
     },
     {
       "id": "mate-queen-rook-zug",
@@ -923,7 +951,8 @@
       "en": {
         "title": "The Castle Duo",
         "idea": "Find a first move that mates against every black defense using queen and rook."
-      }
+      },
+      "difficulty": 4
     },
     {
       "title": "ルークのメイトへ、あと一歩",
@@ -964,7 +993,8 @@
       "en": {
         "title": "One Step to Rook Mate",
         "idea": "The rook cannot mate yet. Bring the king closer first, then calculate the three-move line ending with the rook."
-      }
+      },
+      "difficulty": 4
     },
     {
       "title": "とおいかいだん",
@@ -1176,7 +1206,8 @@
       "en": {
         "title": "A Distant Ladder",
         "idea": "Use both rooks to reduce the king’s escape squares. Some mating lines include a waiting move with your king instead of consecutive checks."
-      }
+      },
+      "difficulty": 4
     },
     {
       "title": "クイーンのつめ",
@@ -1318,7 +1349,8 @@
       "en": {
         "title": "Queen Net",
         "idea": "An extended challenge starting one move before “Drive to the Edge.” Several first moves force mate: verify every defense."
-      }
+      },
+      "difficulty": 4
     },
     {
       "id": "mate-queen-three-step",
@@ -1425,7 +1457,8 @@
       "en": {
         "title": "Round and Round the King",
         "idea": "Use king and queen to force a mate in three, accounting for every black defense."
-      }
+      },
+      "difficulty": 4
     },
     {
       "id": "mate-bishop-rook-three-step",
@@ -1468,7 +1501,8 @@
       "en": {
         "title": "The King's Secret Outing",
         "idea": "Approach with the king, then coordinate rook and bishop for a forced mate in three."
-      }
+      },
+      "difficulty": 4
     },
     {
       "id": "tactic-discovered-attack",
@@ -1490,7 +1524,8 @@
       "en": {
         "title": "From Behind the Curtain",
         "idea": "Check with the bishop while opening the e-file. The rook behind it discovers an attack on the queen on e8."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-double-check",
@@ -1514,7 +1549,8 @@
       "en": {
         "title": "Two Voices Say Hello",
         "idea": "Move the bishop to uncover the rook on the e-file. Both bishop and rook then check the black king."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-en-passant",
@@ -1536,7 +1572,8 @@
       "en": {
         "title": "Catch Me as I Pass",
         "idea": "Black just pushed the d-pawn two squares from d7 to d5. Capture it en passant with the pawn on e5; the opportunity lasts one move."
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "tactic-bishop-double-attack",
@@ -1558,7 +1595,8 @@
       "en": {
         "title": "The Diagonal Crossroads",
         "idea": "Play Bg5 to attack the queen on e7 and rook on h4 together. The f4 pawn supports the bishop, while the queen on g2 prevents a decisive counterattack."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-knight-queen-fork",
@@ -1580,14 +1618,15 @@
       "en": {
         "title": "The Pony's Greedy Jump",
         "idea": "Play a knight check that also attacks the queen. On f7, the knight attacks the king on h8 and the queen on d8."
-      }
+      },
+      "difficulty": 1
     },
     {
-      "id": "tactic-knight-rook-fork",
-      "title": "おうまさんのよりみち",
+      "id": "tactic-fork-pinned-pawn",
+      "title": "こわくないもん！",
       "theme": "fork",
-      "idea": "ナイトでチェックをかけ、ルークにも二重攻撃をかけよう。f6からh7とd7を同時にねらう。",
-      "fen": "8/3r3k/8/8/4N3/8/8/6K1 w - - 0 1",
+      "idea": "g1のルークがg7のポーンをピンしているよ。ポーンに取られそうなマスから、ナイトでチェックとルーク取りをかけよう。",
+      "fen": "6k1/3r2p1/8/8/4N3/8/8/K5R1 w - - 0 1",
       "mateIn": 1,
       "objective": "tactic",
       "turn": "w",
@@ -1595,14 +1634,15 @@
         "Nf6+"
       ],
       "continuations": {
-        "8/3r3k/8/8/4N3/8/8/6K1 w - - 0 1|1": [
+        "6k1/3r2p1/8/8/4N3/8/8/K5R1 w - - 0 1|1": [
           "Nf6+"
         ]
       },
       "en": {
-        "title": "The Pony's Detour",
-        "idea": "Give check while attacking the rook. A knight on f6 attacks the king on h7 and the rook on d7."
-      }
+        "title": "Who’s Afraid?",
+        "idea": "The rook on g1 pins the g7-pawn. Fork the king and rook with a knight on a square that looks unsafe."
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-pawn-fork",
@@ -1624,7 +1664,8 @@
       "en": {
         "title": "A Little Fork in the Road",
         "idea": "Advance the pawn to attack both rooks on d6 and f6 at once. Even a pawn can create a powerful double attack."
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "tactic-absolute-pin",
@@ -1646,7 +1687,8 @@
       "en": {
         "title": "Stand Still for the King",
         "idea": "Put the rook on the e-file. The knight on e7 cannot move away from the king on e8: an absolute pin."
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "tactic-relative-pin",
@@ -1668,11 +1710,12 @@
       "en": {
         "title": "Guard the Secret Behind You",
         "idea": "Place the bishop on the diagonal. Moving the knight on d5 would expose the queen on c6: a relative pin."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-knight-underpromotion",
-      "title": "ひよこ、おうまさんになる",
+      "title": "まさかの大へんしん",
       "theme": "promotion",
       "idea": "c8でクイーンではなくナイトに昇格しよう。e7のキングをチェックしながらa7のルークをねらう。c1のルークが昇格するポーンを支えている。",
       "fen": "8/r1P1k3/8/8/8/8/8/2R3K1 w - - 0 1",
@@ -1688,13 +1731,14 @@
         ]
       },
       "en": {
-        "title": "The Chick Becomes a Pony",
+        "title": "A Most Unlikely Makeover",
         "idea": "Promote to a knight on c8, checking the king on e7 while attacking the rook on a7. Your rook on c1 supports the advancing pawn."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-promotion",
-      "title": "ひよこのおめかし",
+      "title": "きょうはおめかし",
       "theme": "promotion",
       "idea": "ポーンを最終段へ進め、クイーンに昇格しよう。新しいクイーンでそのままチェックもできる。",
       "fen": "7k/P7/8/8/8/8/6K1/8 w - - 0 1",
@@ -1710,9 +1754,10 @@
         ]
       },
       "en": {
-        "title": "The Chick Dresses Up",
+        "title": "All Dressed Up",
         "idea": "Reach the last rank and promote the pawn to a queen. Your new queen gives check immediately."
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "tactic-rook-skewer",
@@ -1734,7 +1779,8 @@
       "en": {
         "title": "Step Aside, Your Majesty",
         "idea": "Check the king with a rook and aim at the queen behind it. This is a skewer: the more valuable piece is attacked first."
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "tactic-rook-underpromotion",
@@ -1756,29 +1802,31 @@
       "en": {
         "title": "Don't Dress Up Too Much",
         "idea": "c8=Q causes stalemate. c8=B and c8=N immediately draw due to insufficient material. Only c8=R avoids a draw and allows play to continue (Black can reply Ka6)."
-      }
+      },
+      "difficulty": 4
     },
     {
-      "id": "tactic-fork-knight-queen",
-      "title": "ふたりにごあいさつ",
+      "id": "tactic-fork-remove-guard",
+      "title": "おうまさんの一石二鳥",
       "theme": "fork",
-      "idea": "ナイトでチェックをかけながら、次にクイーンを狙うマスへ動こう。",
-      "fen": "8/5k2/8/1q6/2N5/8/8/7K w - - 0 1",
+      "idea": "b5のクイーンを守る黒ナイトに注目。白ナイトで守り駒を取りながら、チェックとクイーン取りをかけよう。",
+      "fen": "8/5k2/3n4/1q6/2N5/8/8/7K w - - 0 1",
       "mateIn": 1,
       "turn": "w",
       "solutions": [
-        "Nd6+"
+        "Nxd6+"
       ],
       "continuations": {
-        "8/5k2/8/1q6/2N5/8/8/7K w - - 0 1|1": [
-          "Nd6+"
+        "8/5k2/3n4/1q6/2N5/8/8/7K w - - 0 1|1": [
+          "Nxd6+"
         ]
       },
       "objective": "tactic",
       "en": {
-        "title": "One Leap, Two Surprises",
-        "idea": "Give check with a knight while attacking the queen."
-      }
+        "title": "One Leap, Two Prizes",
+        "idea": "The black knight guards the queen on b5. Capture the guard with your knight and fork the king and queen."
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-fork-knight-rooks",
@@ -1800,7 +1848,8 @@
       "en": {
         "title": "Which Castle Shall We Visit?",
         "idea": "Move the knight to attack both black rooks at once."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-fork-rook-minors",
@@ -1822,7 +1871,8 @@
       "en": {
         "title": "Two Stops, One Straight Road",
         "idea": "Use the rook on one file to attack two minor pieces."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-fork-queen-minors",
@@ -1848,7 +1898,8 @@
       "en": {
         "title": "Found You, Ponies!",
         "idea": "Use your queen to attack the knights on e7 and e1 at once. The fork works from e4 along the file or diagonally from b4 or h4."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-fork-pawn-major",
@@ -1870,7 +1921,8 @@
       "en": {
         "title": "The Little One Steps Between",
         "idea": "Advance to d5 to fork the queen and rook. Your e4 pawn protects d5, the f3 pawn protects e4, and the queen and rook give White sufficient defensive resources."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-fork-bishop-minors",
@@ -1892,7 +1944,8 @@
       "en": {
         "title": "Hello to You Both, Far Away",
         "idea": "Use a long diagonal to attack a rook and knight together."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-pin-queen-king",
@@ -1914,7 +1967,8 @@
       "en": {
         "title": "The Queen's Narrow Path",
         "idea": "Move the rook from a5 to g5 to pin the queen on g7 to the king on g8. Your h4-pawn supports the rook."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-pin-bishop-knight",
@@ -1936,7 +1990,8 @@
       "en": {
         "title": "Wait Right There, Pony",
         "idea": "Move the bishop from h1 to e4 to pin the knight on f5 against the king on g6. The knight was not pinned initially."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-pin-queen-knight",
@@ -1962,33 +2017,35 @@
       "en": {
         "title": "The Queen Blocks the Way",
         "idea": "The knight on c7 shields the king on c8. Align the queen on the c-file to create an absolute pin. c1, c3, and c5 are all valid."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-pin-bishop-relative",
       "title": "おしろのうしろのおきさきさま",
       "theme": "pin",
-      "idea": "ルークの奥にクイーンがいる。ビショップを動かして長い斜めのピンを作ろう。",
-      "fen": "3q4/k3r3/8/8/8/8/6NK/2B5 w - - 0 1",
+      "idea": "h4のポーンが守るマスにビショップを出そう。e7のルークと奥のクイーンを一直線に狙えるよ。ルークが動いてチェックをかけてくる可能性も考えてね。",
+      "fen": "3q4/k3r3/8/8/2Q4P/8/6P1/2B3K1 w - - 0 1",
       "mateIn": 1,
       "turn": "w",
       "solutions": [
         "Bg5"
       ],
       "continuations": {
-        "3q4/k3r3/8/8/8/8/6NK/2B5 w - - 0 1|1": [
+        "3q4/k3r3/8/8/2Q4P/8/6P1/2B3K1 w - - 0 1|1": [
           "Bg5"
         ]
       },
       "objective": "tactic",
       "en": {
         "title": "The Queen Behind the Castle",
-        "idea": "Place the bishop so the rook sits in front of the more valuable queen on a long diagonal."
-      }
+        "idea": "Move the bishop to a square guarded by the h4-pawn. Line up the rook on e7 with the queen behind it. Watch for a rook move that gives check."
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-pin-rook-relative",
-      "title": "ふくろうさんのうしろには",
+      "title": "うしろにいるのはだあれ？",
       "theme": "pin",
       "idea": "ルークをf2へ動かし、ビショップの奥にいるクイーンを一直線にねらおう。d1の味方クイーンが反撃に備えている。",
       "fen": "5q1k/8/8/5b2/8/8/R5K1/3Q4 w - - 0 1",
@@ -2004,9 +2061,10 @@
       },
       "objective": "tactic",
       "en": {
-        "title": "Who's Behind the Owl?",
+        "title": "Who’s Hiding Back There?",
         "idea": "Play Rf2 to pin the bishop to the queen behind it. White’s queen on d1 helps answer counterattacks."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-skewer-bishop-king",
@@ -2028,29 +2086,31 @@
       "en": {
         "title": "Found You Behind the King",
         "idea": "Give check with your bishop, with the rook behind the king."
-      }
+      },
+      "difficulty": 2
     },
     {
-      "id": "tactic-skewer-rook-queen",
-      "title": "おうさまのかくしもの",
+      "id": "tactic-skewer-king-support",
+      "title": "おうさまがついてるよ",
       "theme": "skewer",
-      "idea": "ルークでキングへチェックし、その奥のクイーンも狙おう。",
-      "fen": "4q3/4k3/8/R7/8/8/8/K7 w - - 0 1",
+      "idea": "白キングの守りを使えば、黒キングのすぐ隣でナイトを取れるよ。ルークでチェックをかけ、その奥のクイーンをねらおう。",
+      "fen": "8/8/8/4nk1q/3K4/8/8/4R3 w - - 0 1",
       "mateIn": 1,
       "turn": "w",
       "solutions": [
-        "Re5+"
+        "Rxe5+"
       ],
       "continuations": {
-        "4q3/4k3/8/R7/8/8/8/K7 w - - 0 1|1": [
-          "Re5+"
+        "8/8/8/4nk1q/3K4/8/8/4R3 w - - 0 1|1": [
+          "Rxe5+"
         ]
       },
       "objective": "tactic",
       "en": {
-        "title": "The King's Hidden Treasure",
-        "idea": "Give check with the rook while the enemy queen sits behind the king."
-      }
+        "title": "A Royal Escort",
+        "idea": "Your king protects the square beside the black king. Take the knight with check and skewer the queen behind the king."
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-discovery-knight-queen",
@@ -2074,11 +2134,12 @@
       "en": {
         "title": "The Pony Opens a Secret Path",
         "idea": "Move the knight with check while uncovering the rook on e1 against the queen on e8. White’s second rook adds tactical support."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-discovery-pawn-bishop",
-      "title": "ひよこがあけたまど",
+      "title": "ひとあしでひらくまど",
       "theme": "discovery",
       "idea": "ポーンを前進させ、奥のビショップから相手ルークへの線を開こう。",
       "fen": "7k/6r1/8/8/3P4/8/1B6/K7 w - - 0 1",
@@ -2094,9 +2155,10 @@
       },
       "objective": "tactic",
       "en": {
-        "title": "The Window the Chick Opened",
+        "title": "One Step Opens a Window",
         "idea": "Advance the pawn to unblock a bishop attack on the rook."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-defender-bishop",
@@ -2118,7 +2180,8 @@
       "en": {
         "title": "Catch the Lookout",
         "idea": "Capture the knight guarding the rook. If their rook takes yours, your king can recapture."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-defender-pawn",
@@ -2140,11 +2203,12 @@
       "en": {
         "title": "The Little Gatekeeper",
         "idea": "Capture the pawn defending the knight."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-defender-bishop-2",
-      "title": "ふくろうさんにごようじん",
+      "title": "ななめの見張り番",
       "theme": "defender",
       "idea": "g4の黒ビショップがd7のルークを守っている。a4の白ビショップはすでにルークを狙っているので、まず守りのビショップを取り除こう。",
       "fen": "6k1/3r4/8/8/B5b1/7P/8/1K6 w - - 0 1",
@@ -2160,9 +2224,10 @@
       },
       "objective": "tactic",
       "en": {
-        "title": "Watch Out for the Owl",
+        "title": "The Diagonal Lookout",
         "idea": "Black's bishop on g4 defends the rook on d7. White's bishop on a4 already attacks that rook, so remove its defender first."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-doublecheck-knight",
@@ -2186,7 +2251,8 @@
       "en": {
         "title": "Together with the Pony",
         "idea": "Uncover the rook and check with the knight at the same time."
-      }
+      },
+      "difficulty": 3
     },
     {
       "id": "tactic-promotion-capture-check",
@@ -2208,7 +2274,8 @@
       "en": {
         "title": "Dressing Up with a Souvenir",
         "idea": "Capture the rook with your pawn, promote to a queen, and give check."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-castling-kingside",
@@ -2230,7 +2297,8 @@
       "en": {
         "title": "The King's Moving Day",
         "idea": "Practice moving your king and rook together in kingside castling."
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "tactic-rook-capture-check",
@@ -2252,11 +2320,12 @@
       "en": {
         "title": "Hello at the Castle Door",
         "idea": "Use your bishop-supported rook to capture the enemy rook with check."
-      }
+      },
+      "difficulty": 1
     },
     {
       "id": "tactic-bishop-sacrifice-check",
-      "title": "ふくろうさんのいただきます",
+      "title": "ななめから失礼します！",
       "theme": "support",
       "idea": "ナイトに守られたビショップでh7のポーンを取り、チェックをかけよう。",
       "fen": "6k1/7p/8/6N1/8/3B4/8/6K1 w - - 0 1",
@@ -2272,9 +2341,10 @@
       },
       "objective": "tactic",
       "en": {
-        "title": "The Owl Says Bon Appétit",
+        "title": "Pardon My Diagonal!",
         "idea": "Capture the h7 pawn with a bishop supported by your knight and give check."
-      }
+      },
+      "difficulty": 2
     },
     {
       "id": "tactic-promotion-knight-majors",
@@ -2296,29 +2366,31 @@
       "en": {
         "title": "A Greedy New Pony",
         "idea": "Promote to a knight on g8 with check. The knight forks the king on h6, queen on e7 and rook on f6, while the bishop on c4 protects the new knight."
-      }
+      },
+      "difficulty": 3
     },
     {
-      "id": "tactic-pin-bishop-king-2",
-      "title": "おしろのかげのおうさま",
+      "id": "tactic-pin-stop-mate",
+      "title": "ぎりぎりのとおせんぼ",
       "theme": "pin",
-      "idea": "b1のビショップをe4へ出すと、c6のルークがb7のキングにピンされる。斜めラインを新しく開く練習じゃ。",
-      "fen": "8/1k6/2r5/8/8/8/K7/1B6 w - - 0 1",
+      "idea": "黒は次にRc1#をねらっているよ。ビショップでc6のルークを黒キングにピンして、動けなくしよう。",
+      "fen": "8/1k6/2r5/5B2/8/8/6PP/7K w - - 0 1",
       "mateIn": 1,
       "turn": "w",
       "solutions": [
         "Be4"
       ],
       "continuations": {
-        "8/1k6/2r5/8/8/8/K7/1B6 w - - 0 1|1": [
+        "8/1k6/2r5/5B2/8/8/6PP/7K w - - 0 1|1": [
           "Be4"
         ]
       },
       "objective": "tactic",
       "en": {
-        "title": "The King Behind the Castle",
-        "idea": "Move the bishop from b1 to e4 to pin the rook on c6 to the king on b7. Create a new diagonal pin."
-      }
+        "title": "Just in Time!",
+        "idea": "Black threatens Rc1#. Pin the c6-rook to the black king with your bishop so it cannot move."
+      },
+      "difficulty": 3
     }
   ]
 }

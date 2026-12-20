@@ -11,9 +11,9 @@ function numChecks(g){let king=allPieces(g,'b').find(p=>p[1]==='k')?.[0];return 
 const forks={
  'tactic-bishop-double-attack':['b',['e7','h4']],
  'tactic-knight-queen-fork':['n',['h8','d8']],
- 'tactic-knight-rook-fork':['n',['h7','d7']],
+ 'tactic-fork-pinned-pawn':['n',['g8','d7']],
  'tactic-pawn-fork':['p',['d6','f6']],
- 'tactic-fork-knight-queen':['n',['f7','b5']],
+ 'tactic-fork-remove-guard':['n',['f7','b5']],
  'tactic-fork-knight-rooks':['n',['d4','h4']],
  'tactic-fork-rook-minors':['r',['d7','d1']],
  'tactic-fork-queen-minors':['q',['e7','e1']],
@@ -29,12 +29,12 @@ const pins={
  'tactic-pin-queen-knight':['q','c7','c8'],
  'tactic-pin-bishop-relative':['b','e7','d8'],
  'tactic-pin-rook-relative':['r','f5','f8'],
- 'tactic-pin-bishop-king-2':['b','c6','b7'],
+ 'tactic-pin-stop-mate':['b','c6','b7'],
 };
 const skewers={
  'tactic-rook-skewer':['r','c7','c8'],
  'tactic-skewer-bishop-king':['b','e6','g8'],
- 'tactic-skewer-rook-queen':['r','e7','e8'],
+ 'tactic-skewer-king-support':['r','f5','h5'],
 };
 function motif(p,g,m){let id=p.id,s=m.to,ty=g.get(s)?.type;
 if(id in forks){let [kind,targets]=forks[id];return ty===kind && targets.every(t=>attacks(g,s,t))}

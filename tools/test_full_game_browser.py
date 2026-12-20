@@ -429,18 +429,18 @@ with sync_playwright() as pw:
     page.locator('#btn-compare-other').click(force=True)
     assert page.locator('#btn-compare-other').get_attribute('aria-pressed')=='true'
     assert 'Bg5' in page.locator('#study-compare-line').inner_text()
-    assert 'Bg5' in page.locator('#replay-movelist li').last.inner_text()
-    assert page.locator('#replay-counter').inner_text()=='0 / 5'
+    assert 'e3' in page.locator('#replay-movelist li').last.inner_text()
+    assert page.locator('#replay-counter').inner_text()=='0 / 7'
     page.locator('#btn-replay-next').click(force=True)
-    assert page.locator('#replay-counter').inner_text()=='1 / 5'
+    assert page.locator('#replay-counter').inner_text()=='1 / 7'
     page.locator('#btn-replay-prev').click(force=True)
-    assert page.locator('#replay-counter').inner_text()=='0 / 5'
+    assert page.locator('#replay-counter').inner_text()=='0 / 7'
     page.locator('#btn-replay-last').click(force=True)
-    assert page.locator('#replay-counter').inner_text()=='5 / 5'
+    assert page.locator('#replay-counter').inner_text()=='7 / 7'
     page.locator('#sel-language').select_option('en')
     assert page.locator('#btn-compare-other').get_attribute('aria-pressed')=='true'
-    assert 'legal' in page.locator('#study-compare-reason').inner_text().lower()
-    assert 'Bg5' in page.locator('#replay-movelist li').last.inner_text()
+    assert 'queen' in page.locator('#study-compare-reason').inner_text().lower()
+    assert 'e3' in page.locator('#replay-movelist li').last.inner_text()
     page.locator('#sel-language').select_option('ja')
     page.locator('#btn-compare-main').click(force=True)
     assert page.locator('#btn-compare-main').get_attribute('aria-pressed')=='true'
@@ -448,7 +448,7 @@ with sync_playwright() as pw:
     assert page.locator('#replay-counter').inner_text()=='0 / 5'
     assert page.evaluate("JSON.parse(localStorage.getItem('animalchess_learning_v1')).op_london")=='mastered'
     page.locator('#btn-compare-other').click(force=True)
-    assert page.locator('#replay-counter').inner_text()=='0 / 5'
+    assert page.locator('#replay-counter').inner_text()=='0 / 7'
     page.locator('#btn-study-practice').click(force=True)
     assert page.locator('#btn-compare-main').get_attribute('aria-pressed')=='true'
     assert page.locator('#replay-counter').inner_text()=='4 / 5'
