@@ -731,7 +731,7 @@ function maybeCpuMove() {
     cpuThinking = false;
     if (!mv) { renderStatus(); return; }
     applyMove({ from: mv.from, to: mv.to, promotion: mv.promotion });
-  });
+  }, game.prior_positions());
 }
 
 // ===== Click interaction / クリック操作 =====
@@ -844,7 +844,7 @@ function requestHint() {
     renderPosition();
     const why = explainHintMove(fenBefore, m);
     toast(tr('toast.hintMove', { advisor, piece: pieceName(m.piece), from: m.from, to: m.to, why }), 5200);
-  });
+  }, game.prior_positions());
 }
 
 // Calculate capture sequences with static exchange evaluation (SEE). / 静的交換評価（SEE）で取り合いの結果を計算する。

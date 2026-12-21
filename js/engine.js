@@ -234,8 +234,8 @@ const Engine = (() => {
 
   // Repetition is path-dependent, unlike an ordinary transposition score.
   // Keep the piece placement, turn, castling and en-passant fields, but not clocks.
-  function repetitionKey(game) { return game.fen().split(' ').slice(0, 4).join(' '); }
-  function halfmoveDraw(game) { return Number(game.fen().split(' ')[4]) >= 100; }
+  function repetitionKey(game) { return game.repetition_key(); }
+  function halfmoveDraw(game) { return game.halfmove_clock() >= 100; }
   function pushRepetition(game, ctx) {
     const key = repetitionKey(game);
     ctx.rep.set(key, (ctx.rep.get(key) || 0) + 1);
@@ -290,9 +290,7 @@ const Engine = (() => {
       // Bound extraordinary checking sequences, but require a legal escape.
       let best = -INF;
       for (const m of moves) {
-        game.move(m);
-        const s = -sideEval(game);
-        game.undo();
+        const s = -sideEval(game.search_child(m));
         if (s > best) best = s;
       }
       return best;
@@ -307,11 +305,11 @@ const Engine = (() => {
         const gain = (m.captured ? VAL[m.captured] : 0) + (m.promotion ? VAL[m.promotion] : 0);
         if (stand + gain + 200 < alpha) continue;
       }
-      game.move(m);
-      const key = pushRepetition(game, ctx);
+      const child = game.search_child(m);
+      const key = pushRepetition(child, ctx);
       let score;
-      try { score = -quiesce(game, -beta, -alpha, deadline, ctx, qply + 1, m, chase); }
-      finally { popRepetition(key, ctx); game.undo(); }
+      try { score = -quiesce(child, -beta, -alpha, deadline, ctx, qply + 1, m, chase); }
+      finally { popRepetition(key, ctx); }
       if (score > best) best = score;
       if (best > alpha) alpha = best;
       if (alpha >= beta) break;
@@ -339,7 +337,7 @@ const Engine = (() => {
       }
       // The same board can evaluate differently with a different repetition
       // history. Do not reuse transposition bounds on repeated paths.
-      const key = game.fen().split(' ').slice(0, 5).join(' ');
+      const key = repetition+' '+game.halfmove_clock();
       const entry = ctx.rep.get(repetition) === 1 ? ctx.tt.get(key) : null;
       let ttMove = null;
       if (entry) {
@@ -359,20 +357,24 @@ const Engine = (() => {
       }
       const killers = ctx.killers[ply] || (ctx.killers[ply] = [null, null]);
       orderMoves(moves, ttMove, killers, ctx.history);
-      let best = -INF, bestMv = null, first = true;
-      for (const m of moves) {
-        game.move(m);
+      let best = -INF, bestMv = null;
+      for (let index=0; index<moves.length; index++) {
+        const m = moves[index], child = game.search_child(m);
+        const check = child.in_check();
+        const next = depth - 1 + (check && depth > 1 && ply < 8 ? 1 : 0);
         let s;
-        try {
-          const ext = game.in_check() && depth > 1 && ply < 8 ? 1 : 0;
-          if (first) s = -search(game, depth - 1 + ext, -beta, -alpha, ply + 1, deadline, ctx, m);
-          else {
-            s = -search(game, depth - 1 + ext, -alpha - 1, -alpha, ply + 1, deadline, ctx, m);
-            if (s > alpha && s < beta)
-              s = -search(game, depth - 1 + ext, -beta, -alpha, ply + 1, deadline, ctx, m);
-          }
-        } finally { game.undo(); }
-        first = false;
+        if (!index) s = -search(child, next, -beta, -alpha, ply+1, deadline, ctx, m);
+        else {
+          // Late quiet moves get a reduced probe only. A move improving
+          // alpha must pass the original depth before it can cause a cutoff.
+          const reduce = index >= ctx.reduceAfter && depth >= 3 && !inCheck && !check &&
+            !m.captured && !m.promotion && m.flags === 'n' && !killers.some(k=>sameMove(k,m));
+          s = -search(child, next-(reduce ? 1 : 0), -alpha-1, -alpha, ply+1, deadline, ctx, m);
+          if (reduce && s > alpha)
+            s = -search(child, next, -alpha-1, -alpha, ply+1, deadline, ctx, m);
+          if (s > alpha && s < beta)
+            s = -search(child, next, -beta, -alpha, ply+1, deadline, ctx, m);
+        }
         if (s > best) { best = s; bestMv = m; }
         if (best > alpha) alpha = best;
         if (alpha >= beta) {
@@ -548,12 +550,16 @@ const Engine = (() => {
   // Diagnostic callers get exact scores for every move. During play, a
   // reply refuting a candidate below the selection margin suffices. Never
   // return that bound as a score, and reconsider every move at each depth.
-  function analyzeRoot(fen, maxDepth, timeMs, useQuiesce, margin, prune = false) {
+  function analyzeRoot(fen, maxDepth, timeMs, useQuiesce, margin, prune = false, prior = [], reduceAfter = Infinity, rootProbe = false) {
     const game = new Chess(fen);
     const rootMoves = game.fast_moves();
     if (!rootMoves.length || game.game_over()) return [];
     const deadline = Date.now() + timeMs;
-    const ctx = {tt:new Map(),killers:[],history:{},rep:new Map([[repetitionKey(game),1]]),nodes:0,useQuiesce,ply:0};
+    const rep = new Map();
+    for (const key of prior) rep.set(key,(rep.get(key)||0)+1);
+    const ctx = {tt:new Map(),killers:[],history:{},rep,nodes:0,useQuiesce,ply:0,reduceAfter};
+    pushRepetition(game,ctx);
+    const draws = new Set();
     // One-ply static fallback is always available. Never disable the deadline:
     // even a single quiescence tree can be extremely large in checking lines.
     const risk = new Map();
@@ -563,16 +569,25 @@ const Engine = (() => {
       // This remains true even when no search iteration finishes in time.
       const score = game.in_checkmate() ? MATE - 1 :
         (sparseMatingEndgame(game) && game.in_stalemate()) ? 0 : -sideEval(game);
-      const cost = useQuiesce ? rootRisk(game,m) - queenThreat(game,m) : 0;
+      const visits = rep.get(repetitionKey(game)) || 0;
+      if (visits >= 2) draws.add(m);
+      // Prefer a fresh continuation when comparable. A third occurrence
+      // is an actual draw worth zero, even when the side is losing.
+      const cost = visits >= 2 ? 0 : (visits ? 24 : 0) +
+        (useQuiesce ? rootRisk(game,m) - queenThreat(game,m) : 0);
       risk.set(m,cost);
       game.undo();
-      return {move:m,score:adjustRisk(score,cost)};
+      return {move:m,score:visits >= 2 ? 0 : adjustRisk(score,cost)};
     }).sort((a,b)=>b.score-a.score);
+    // Preserve the order of earlier promising moves across iterations.
+    // Filtered-out moves still get another chance at every depth.
+    let previousOrder = rootMoves;
     let completedDepth = 0;
     for (let depth = 1; depth <= maxDepth; depth++) {
       const ordered = results.map(r=>r.move);
       const seen = new Set(ordered);
-      for (const move of rootMoves) if (!seen.has(move)) ordered.push(move);
+      for (const move of previousOrder) if (!seen.has(move)) ordered.push(move);
+      if (rootProbe) previousOrder = ordered;
       let best = -INF;
       const current = [];
       let timedOut = false;
@@ -581,14 +596,24 @@ const Engine = (() => {
         // A threat bonus can lift a raw fail-low into the selection band.
         const floor = prune && best > -INF ? best - margin - 1 : -INF;
         const rawFloor = floor === -INF ? floor : floor + Math.min(0,risk.get(m));
-        game.move(m);
         let score;
-        try { score = -search(game, depth - 1, -INF, -rawFloor, 1, deadline, ctx, m); }
-        catch (e) {
+        try {
+          const child = game.search_child(m);
+          if (rootProbe && prune && index && depth >= 3 && rawFloor > -INF) {
+            // Probe against the selection threshold. Only late, quiet
+            // moves outside check can receive a reduced first pass.
+            const reduce = depth >= 4 && index >= reduceAfter && m.flags === 'n' && !m.captured &&
+              !m.promotion && !game.in_check() && !child.in_check() && !draws.has(m);
+            const probeDepth = depth - (reduce ? 2 : 1);
+            const bound = -search(child,probeDepth,-rawFloor-1,-rawFloor,1,deadline,ctx,m);
+            if (bound <= rawFloor) continue;
+          }
+          score = -search(child,depth-1,-INF,-rawFloor,1,deadline,ctx,m);
+        } catch (e) {
           if (e !== TIMEOUT) throw e;
           timedOut = true;
           break;
-        } finally { game.undo(); }
+        }
         score = adjustRisk(score,risk.get(m));
         if (score > floor) {
           current.push({move:m,score});
@@ -609,10 +634,17 @@ const Engine = (() => {
       const side = game.turn(), initial = materialBalance(game,side);
       for (const row of results) {
         const m = row.move;
+        if (draws.has(m)) continue;
         const gain = (VAL[m.captured] || 0) + (m.promotion ? VAL[m.promotion]-VAL.p : 0);
         row.score -= hangingMaterialLoss(game,m,initial+gain,side);
       }
       results.sort((a,b)=>b.score-a.score);
+    }
+    // Never randomize away a saving draw or take one over a real edge.
+    if (draws.size && results.length) {
+      if (results[0].score > 0) return results.filter(r=>!draws.has(r.move));
+      const save = results.find(r=>draws.has(r.move));
+      if (save) return [save];
     }
     return results;
   }
@@ -625,15 +657,15 @@ const Engine = (() => {
     // The middle levels reduce candidate-score variance without increasing CPU budgets;
     // calibrated on paired historical middlegame comparisons, not inferred Elo.
     1:  { depth: 1, timeMs: 200,  margin: 120, noise: 100, blunder: 0.48, quiesce: true, book: true },
-    2:  { depth: 1, timeMs: 220,  margin: 100, noise: 80,  blunder: 0.38, quiesce: true, book: true },
-    3:  { depth: 2, timeMs: 320,  margin: 85,  noise: 60,  blunder: 0.26, quiesce: true, book: true },
-    4:  { depth: 2, timeMs: 420,  margin: 65,  noise: 42,  blunder: 0.15, quiesce: true, book: true },
+    2:  { depth: 2, timeMs: 220, tacticalOnly: true,  margin: 94,  noise: 70,  blunder: 0.31, quiesce: true, book: true },
+    3:  { depth: 2, timeMs: 320,  margin: 85,  noise: 63,  blunder: 0.27, quiesce: true, book: true },
+    4:  { depth: 3, timeMs: 420, tacticalOnly: true, contactMargin: 20, margin: 60,  noise: 42,  blunder: 0.16, quiesce: true, book: true },
     5:  { depth: 3, timeMs: 520,  margin: 45,  noise: 25,  blunder: 0.055,quiesce: true, book: true },
     6:  { depth: 3, timeMs: 650,  margin: 38,  noise: 22,  blunder: 0.040,quiesce: true, book: true },
     7:  { depth: 4, timeMs: 980,  margin: 24,  noise: 11,  blunder: 0.010,quiesce: true, book: true },
-    8:  { depth: 4, timeMs: 1160, margin: 20,  noise: 9,   blunder: 0.006,quiesce: true, book: true },
-    9:  { depth: 5, timeMs: 1300, margin: 12,  noise: 5,   blunder: 0,    quiesce: true, book: true },
-    10: { depth: 6, timeMs: 1650, margin: 0,   noise: 0,   blunder: 0,    quiesce: true, book: true },
+    8:  { depth: 5, timeMs: 1160, reduceAfter: 10, margin: 20,  noise: 9,   blunder: 0.006,quiesce: true, book: true },
+    9:  { depth: 6, timeMs: 1300, reduceAfter: 7, margin: 12,  noise: 5,   blunder: 0,    quiesce: true, book: true },
+    10: { depth: 7, timeMs: 1650, reduceAfter: 5, rootProbe: true, margin: 0,   noise: 0,   blunder: 0,    quiesce: true, book: true },
   };
 
   // Shared tactical safety rule for ALL strengths. Restrict randomness to
@@ -746,7 +778,7 @@ const Engine = (() => {
         finally { game.undo(); }
       });
       if (contact) {
-        const band = Math.floor(cfg.noise / 6);
+        const band = cfg.contactMargin ?? Math.floor(cfg.noise / 6);
         pool = pool.filter(row => row.score >= pool[0].score - band);
       }
     }
@@ -827,7 +859,7 @@ const Engine = (() => {
     for (const job of pending) job.cancel();
     pending.clear();
   }
-  function dispatch(kind, fen, level, cb, fallback) {
+  function dispatch(kind, fen, level, prior, cb, fallback) {
     if (typeof Worker === 'undefined' || typeof document === 'undefined') { // Node tests or inside the worker
       const job = { cancel: () => { job.cancelled = true; } };
       pending.add(job);
@@ -835,7 +867,7 @@ const Engine = (() => {
       return;
     }
     let worker;
-    try { worker = new Worker('js/engine_worker.js?v=9'); }
+    try { worker = new Worker('js/engine_worker.js?v=12'); }
     catch (_) { fallback(cb); return; }
     let done = false;
     const job = {
@@ -854,10 +886,17 @@ const Engine = (() => {
       finish(data.move || null, !!data.error);
     };
     worker.onerror = event => { event.preventDefault(); finish(null, true); };
-    worker.postMessage({ id: 1, kind, fen, level });
+    worker.postMessage({ id: 1, kind, fen, level, prior });
   }
+  function searchDepth(position, cfg) {
+    // Lv2 and Lv4 use their last ply only for check evasions,
+    // captures or promotions. Quiet positions keep the previous depth.
+    return cfg.tacticalOnly && !position.in_check() && !position.fast_moves(true).length
+      ? cfg.depth - 1 : cfg.depth;
+  }
+
   // Choose a CPU move asynchronously after allowing the UI to render. / UI描画を待ってから非同期でCPUの手を選ぶ。
-  function chooseMoveLocal(fen, level, cb) {
+  function chooseMoveLocal(fen, level, cb, prior) {
     setTimeout(() => {
       const cfg = LEVELS[level] || LEVELS[5];
       const position = new Chess(fen);
@@ -874,11 +913,12 @@ const Engine = (() => {
         if (mateSoon) { cb(mateSoon); return; }
       }
       // Use the opening book early for natural play. / 序盤は定跡ブックから自然な手を指す。
-      if (cfg.book) {
+      if (cfg.book && !prior.includes(repetitionKey(position))) {
         const bm = bookMove(fen);
-        if (bm) { cb(bm); return; }
+        if (bm && !prior.includes(repetitionKey(position.search_child(bm)))) { cb(bm); return; }
       }
-      const results = analyzeRoot(fen, cfg.depth, cfg.timeMs, cfg.quiesce, cfg.margin || 0, true);
+      const depth = searchDepth(position,cfg);
+      const results = analyzeRoot(fen, depth, cfg.timeMs, cfg.quiesce, cfg.margin || 0, true, prior, cfg.reduceAfter, cfg.rootProbe);
       if (results.length === 0) { cb(null); return; }
       const best = results[0].score;
       // Known forced mates outrank all noise and random candidate selection.
@@ -899,18 +939,18 @@ const Engine = (() => {
   }
 
   // Hints always use a stronger search setting. / ヒントは常に強めの設定で読む。
-  function bestMoveLocal(fen, cb) {
+  function bestMoveLocal(fen, cb, prior) {
     setTimeout(() => {
-      const results = analyzeRoot(fen, 7, 3000, true, 0, true);
+      const results = analyzeRoot(fen, 7, 3000, true, 0, true, prior, 5, true);
       cb(results.length > 0 ? results[0].move : null);
     }, 50);
   }
 
-  function chooseMove(fen, level, cb) {
-    dispatch('choose', fen, level, cb, done => chooseMoveLocal(fen, level, done));
+  function chooseMove(fen, level, cb, prior = []) {
+    dispatch('choose', fen, level, prior, cb, done => chooseMoveLocal(fen, level, done, prior));
   }
-  function bestMove(fen, cb) {
-    dispatch('hint', fen, null, cb, done => bestMoveLocal(fen, done));
+  function bestMove(fen, cb, prior = []) {
+    dispatch('hint', fen, null, prior, cb, done => bestMoveLocal(fen, done, prior));
   }
 
   // Return all moves that force mate within n moves for puzzle validation. / n手以内の強制メイトになる手をすべて返し、パズル判定に使う。

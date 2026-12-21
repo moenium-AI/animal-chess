@@ -56,7 +56,7 @@ var Chess = (() => {
     for (let i = 0; i < 4; i++) if (rights.includes('KQkq'[i])) mask |= 1 << i;
     if (white < 0 || black < 0) return null;
     return {cells,white,black,side:turn === 'w' ? 1 : -1,mask,ep:index[target] ?? -1,
-      half:+half,full:+full,legal:null,text:null};
+      half:+half,full:+full,legal:null,text:null,key:null};
   }
 
   function encode(s) {
@@ -74,7 +74,8 @@ var Chess = (() => {
       if (base) layout += '/';
     }
     for (let i = 0; i < 4; i++) if (s.mask & (1 << i)) rights += 'KQkq'[i];
-    s.text = [layout,color(s.side),rights || '-',name[s.ep] || '-',s.half,s.full].join(' ');
+    const prefix = layout+' '+color(s.side)+' '+(rights || '-')+' ';
+    s.text = prefix+(name[s.ep] || '-')+' '+s.half+' '+s.full;
     return s.text;
   }
 
@@ -170,7 +171,7 @@ var Chess = (() => {
     return {cells,white:moving === K ? to : s.white,black:moving === -K ? to : s.black,
       side:-s.side,mask:s.mask & rightsMask[from] & rightsMask[to],
       ep:m.flag === 'b' ? (from+to)/2 : -1,half:reset ? 0 : s.half+1,
-      full:s.full + (s.side < 0 ? 1 : 0),legal:null,text:null};
+      full:s.full + (s.side < 0 ? 1 : 0),legal:null,text:null,key:null};
   }
 
   function notation(s,m) {
@@ -224,9 +225,13 @@ var Chess = (() => {
   // FEN includes the passed square after any double step. Repetition only
   // distinguishes positions when a legal en passant capture actually exists.
   function identity(s) {
-    const fields = encode(s).split(' ',4);
-    if (s.ep >= 0 && !generate(s).some(m => m.flag === 'e')) fields[3] = '-';
-    return fields.join(' ');
+    if (!s.key) {
+      const fen = encode(s);
+      const end = fen.lastIndexOf(' ',fen.lastIndexOf(' ')-1);
+      s.key = s.ep >= 0 && !generate(s).some(m => m.flag === 'e')
+        ? fen.slice(0,end-2)+'-' : fen.slice(0,end);
+    }
+    return s.key;
   }
 
   function materialDraw(s) {
@@ -299,6 +304,25 @@ var Chess = (() => {
     }
     reset() { this.load(START); }
     fen() { return encode(this.state); }
+    halfmove_clock() { return this.state.half; }
+    repetition_key() { return identity(this.state); }
+    // The search counts the root separately. Earlier positions cannot
+    // recur after a pawn move or capture, including after undo or PGN load.
+    prior_positions() {
+      const n = this.stack.length;
+      return this.stack.slice(Math.max(0,n-this.state.half)).map(h=>identity(h.state));
+    }
+    // Search children have no game history. The engine tracks the path
+    // separately and does not need SAN or a stack for speculative moves.
+    search_child(move) {
+      const m = resolve(this.state,move,false);
+      if (!m) throw new Error('Illegal search move');
+      const child = Object.create(Rules.prototype);
+      child.state = advance(this.state,m);
+      child.stack = [];
+      child.tags = Object.create(null);
+      return child;
+    }
     turn() { return color(this.state.side); }
     get(square) {
       const v = this.state.cells[index[square]];
@@ -310,7 +334,7 @@ var Chess = (() => {
       const s = this.state;
       s.cells[index[square]] = 0;
       s.mask &= rightsMask[index[square]];
-      s.text = s.legal = null;
+      s.key = s.text = s.legal = null;
       this.load(encode(s));
       return piece;
     }

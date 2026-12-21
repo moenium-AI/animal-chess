@@ -10,7 +10,7 @@ vm.runInContext(fs.readFileSync(path.join(root,'js/chess.js'),'utf8'),context);
 let src = fs.readFileSync(path.join(root,'js/engine.js'),'utf8');
 const original = 'return { chooseMove, bestMove, cancelPending, mateMoves, LEVELS };';
 assert.ok(src.includes(original));
-src = src.replace(original, 'return { chooseMove, bestMove, cancelPending, mateMoves, LEVELS, _test:{chooseFromPool,queenThreat,rootRisk,pawnChases,pawnScore,rookScore,intuitiveBonus,selectCandidate,quiesce,search,analyzeRoot,repetitionKey,sideEval,findImmediateMate,findForcedMateInTwo,sparseMatingEndgame,materialBalance,hangingMaterialLoss,safeCandidatePool,basicMatingEndgame} };');
+src = src.replace(original, 'return { chooseMove, bestMove, cancelPending, mateMoves, LEVELS, _test:{searchDepth,chooseFromPool,queenThreat,rootRisk,pawnChases,pawnScore,rookScore,intuitiveBonus,selectCandidate,quiesce,search,analyzeRoot,repetitionKey,sideEval,findImmediateMate,findForcedMateInTwo,sparseMatingEndgame,materialBalance,hangingMaterialLoss,safeCandidatePool,basicMatingEndgame} };');
 vm.runInContext(src,context);
 const {Chess,Engine} = vm.runInContext('({Chess,Engine})',context);
 const {quiesce,search,repetitionKey,sideEval,analyzeRoot} = Engine._test;
@@ -34,6 +34,30 @@ const repeated=new Chess('8/8/8/8/8/7k/8/K7 w - - 12 35');
 const repeatedCtx=config(repeated);repeatedCtx.rep.set(repetitionKey(repeated),2);
 assert.equal(search(repeated,2,-100000,100000,1,Infinity,repeatedCtx),0);
 assert.equal(repeatedCtx.rep.get(repetitionKey(repeated)),2,'repetition bookkeeping survives return');
+// Replay the finish of a Lv7 vs Lv8 game. Ke3 conceded a third
+// occurrence despite the extra bishop. Preserve a draw when behind, too.
+function replay(fen, line) {
+  const game = new Chess(fen);
+  for (const san of line.split(' ')) assert.ok(game.move(san),san);
+  assert.ok(!game.game_over());
+  return game;
+}
+const ahead = replay('8/3R3p/6k1/2B1p3/p3P3/2r5/4KP1P/8 w - - 0 48',
+  'Bd6 Rc4 Ke3 Rc3+ Kd2 Rc4 Ke3 Rc3+ Kd2 Rc4');
+const behind = replay('7k/8/8/8/8/8/3R4/K7 w - - 0 1',
+  'Kb1 Kg8 Ka1 Kh8 Kb1 Kg8 Ka1');
+for (const budget of [-1,Infinity]) {
+  const choices = g => analyzeRoot(g.fen(),2,budget,true,100,true,g.prior_positions());
+  const wins = choices(ahead);
+  assert.ok(wins[0].score > 0);
+  assert.ok(wins.every(r=>r.move.from!=='d2' || r.move.to!=='e3'));
+  const saves = choices(behind);
+  assert.equal(saves.length,1);
+  assert.ok(saves[0].score === 0);
+  assert.ok(behind.search_child(saves[0].move).repetition_key()===behind.prior_positions()[0]);
+}
+assert.ok(ahead.move('Ke3') && ahead.in_threefold_repetition());
+assert.ok(behind.move('Kh8') && behind.in_threefold_repetition());
 // Do not spuriously draw checkmate at the fifty-move threshold.
 const mate100=new Chess('7k/6Q1/5K2/8/8/8/8/8 b - - 100 70');
 assert.ok(search(mate100,2,-1000000,1000000,1,Infinity,config(mate100)) < -90000);
@@ -53,6 +77,51 @@ for(let level=2;level<=10;level++){
  assert.ok(cur.margin<=prev.margin && cur.noise<=prev.noise && cur.blunder<=prev.blunder, 'strength noise regressed at '+level);
 }
 
+// Lv2 reads a reply in tactical positions, while Lv3 always does.
+const {searchDepth} = Engine._test;
+assert.equal(searchDepth(initial,Engine.LEVELS[2]),1);
+assert.equal(searchDepth(initial,Engine.LEVELS[3]),2);
+assert.equal(searchDepth(evasions.g,Engine.LEVELS[2]),2);
+const contactBoard = replay(initial.fen(),'e4 d5');
+assert.equal(searchDepth(contactBoard,Engine.LEVELS[2]),2);
+assert.equal(searchDepth(contactBoard,Engine.LEVELS[1]),1);
+assert.equal(searchDepth(initial,Engine.LEVELS[4]),2);
+assert.equal(searchDepth(contactBoard,Engine.LEVELS[3]),2);
+assert.equal(searchDepth(contactBoard,Engine.LEVELS[4]),3);
+assert.equal(searchDepth(evasions.g,Engine.LEVELS[4]),3);
+assert.equal(searchDepth(new Chess('7k/P7/8/8/8/8/8/7K w - - 0 1'),Engine.LEVELS[4]),3);
+assert.equal(searchDepth(initial,Engine.LEVELS[5]),3);
+// Favor the second candidate with a fixed random sequence. Lv4 keeps
+// that variety in quiet play but narrows the pool when a capture exists.
+function pickKnight(game,level,gap) {
+  const fen = game.fen();
+  const pool = ['Nf3','Nc3'].map((san,i)=>{
+    const move = game.move(san);
+    assert.ok(move);
+    game.undo();
+    return {move,score:-i*gap};
+  });
+  const math = vm.runInContext('Math',context);
+  const saved = math.random;
+  const sequence = [0.9,0,0.99];
+  try {
+    math.random = () => sequence.shift();
+    const pick = Engine._test.chooseFromPool(game,pool,Engine.LEVELS[level],false);
+    assert.equal(game.fen(),fen);
+    return pick.move.san;
+  } finally { math.random = saved; }
+}
+assert.equal(pickKnight(initial,4,25),'Nc3');
+assert.equal(pickKnight(contactBoard,3,25),'Nc3');
+assert.equal(pickKnight(contactBoard,4,25),'Nf3');
+assert.equal(pickKnight(contactBoard,4,20),'Nc3');
+// A reduced root probe at depth three overlooked the quiet knight move
+// in the Sicilian test game. Compare to an unreduced full search.
+const sicilianFen = '2r1r1k1/1p1bbpp1/pq1p1n1p/8/3NP3/2N1B1QP/PP3PP1/1R1R2K1 b - - 1 21';
+const exact = analyzeRoot(sicilianFen,3,Infinity,true,0,true)[0];
+const probed = analyzeRoot(sicilianFen,3,Infinity,true,0,true,[],5,true)[0];
+assert.equal(probed.score,exact.score);
+assert.equal(new Chess(sicilianFen).move(probed.move).san,'Nh5');
 // Lv4 must not voluntarily skip checkmate, even when no search pass can finish
 // and the normal strength configuration would choose a random near-best move.
 const mateFen = '6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1';

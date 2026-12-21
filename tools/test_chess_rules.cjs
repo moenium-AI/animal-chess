@@ -68,13 +68,26 @@ assert.ok(game.fen().endsWith(' b KQkq e3 0 1'));
 function cycle(g) {
   for (const san of ['Nf6','Nf3','Ng8','Ng1']) assert.ok(g.move(san));
 }
+assert.equal(game.prior_positions().length,0);
 cycle(game);
+const prior = game.prior_positions();
+assert.equal(prior.length,4);
+assert.equal(prior[0],game.repetition_key()); // uncapturable e3
+const child = game.search_child({from:'e7',to:'e5'});
+assert.equal(child.history().length,0);
+assert.equal(child.halfmove_clock(),0);
+assert.ok(game.move('e5'));
+assert.equal(game.fen(),child.fen());
+assert.equal(game.prior_positions().length,0);
+game.undo();
+assert.deepEqual(game.prior_positions(),prior);
 cycle(game);
 assert.ok(game.in_threefold_repetition());
 game.undo();
 assert.ok(!game.in_threefold_repetition());
 const ep = new Chess('4k1n1/8/8/8/3pP3/8/8/4K1N1 b - e3 0 1');
 cycle(ep);
+assert.notEqual(ep.prior_positions()[0],ep.repetition_key()); // legal en passant
 cycle(ep);
 assert.ok(!ep.in_threefold_repetition());
 assert.equal(new Chess('4k3/8/8/r4pPK/8/8/8/8 w - f6 0 1').move('gxf6'),null);

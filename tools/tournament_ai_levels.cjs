@@ -76,10 +76,10 @@ function createPlayer(seed,scale) {
   for(const settings of Object.values(Engine.LEVELS))settings.timeMs=Math.max(10,Math.round(settings.timeMs*scale));
   return {Chess,Engine};
 }
-function choose(player,fen,level) {return new Promise((resolve,reject)=>{
+function choose(player,game,level) {return new Promise((resolve,reject)=>{
   let settled=false;
   const watchdog=setTimeout(()=>{if(!settled){settled=true;reject(Error('chooseMove watchdog level '+level));}},25000);
-  try{player.Engine.chooseMove(fen,level,move=>{if(settled)return;settled=true;clearTimeout(watchdog);resolve(move);});}
+  try{player.Engine.chooseMove(game.fen(),level,move=>{if(settled)return;settled=true;clearTimeout(watchdog);resolve(move);},game.prior_positions());}
   catch(e){if(!settled){settled=true;clearTimeout(watchdog);reject(e);}}
 });}
 function openingGame(Chess,index){const [name,line]=OPENINGS[index];const g=new Chess();for(const san of line.split(/\s+/).filter(Boolean)){if(!g.move(san))throw Error('Invalid opening '+name+': '+san)}return g;}
@@ -97,7 +97,7 @@ async function match(a,b,openingIndex,seed,side,args){
   const sans=[];const thinkMs={[String(a)]:[],[String(b)]:[]};
   for(let ply=given;ply<args.maxPlies && !g.game_over();ply++){
     const color=g.turn(),lv=color==='w'?white:black,player=color==='w'?playerWhite:playerBlack;
-    const before=performance.now();const m=await choose(player,g.fen(),lv);const millis=performance.now()-before;
+    const before=performance.now();const m=await choose(player,g,lv);const millis=performance.now()-before;
     thinkMs[String(lv)].push(Math.round(millis));
     const played=m&&g.move({from:m.from,to:m.to,promotion:m.promotion});
     if(!played)throw Error(`Illegal engine move level ${lv}, ply ${ply}, fen ${g.fen()}, move ${JSON.stringify(m)}`);

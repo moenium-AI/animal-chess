@@ -29,7 +29,7 @@ def load_inline(page, settings):
     page.evaluate("""data => { const cache=new Map(); Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>cache.get(k)||null,setItem:(k,v)=>cache.set(k,v),removeItem:k=>cache.delete(k)}});localStorage.setItem('animalchess_settings',JSON.stringify(data)); }""",settings)
     # The restricted browser cannot fetch localhost. Bundle the actual Worker source
     # into a blob so it still executes on a real independent Worker thread.
-    worker_content='\n'.join((ROOT/f).read_text() for f in ('js/chess.js','js/lessons.js','js/engine.js'))+'\n'+(ROOT/'js/engine_worker.js').read_text().replace("importScripts('chess.js?v=5', 'lessons.js?v=21', 'engine.js?v=26');",'')
+    worker_content='\n'.join((ROOT/f).read_text() for f in ('js/chess.js','js/lessons.js','js/engine.js'))+'\n'+(ROOT/'js/engine_worker.js').read_text().replace("importScripts('chess.js?v=6', 'lessons.js?v=21', 'engine.js?v=29');",'')
     page.evaluate("""source => { const NativeWorker=window.Worker; window.Worker=function(path) { const url=URL.createObjectURL(new Blob([source],{type:'application/javascript'}));const w=new NativeWorker(url);const terminate=w.terminate.bind(w);w.terminate=()=>{terminate();URL.revokeObjectURL(url)};return w;}; }""",worker_content)
     for source in scripts:page.add_script_tag(content=(ROOT/source.split('?')[0]).read_text())
 
@@ -878,6 +878,16 @@ with sync_playwright() as pw:
     page.locator('#btn-new').click(force=True)
     page.locator('#btn-hint').click(force=True)
     page.wait_for_function("document.querySelector('#status-bar').textContent.indexOf('考え中') < 0",timeout=7000)
+    # A losing king can secure the draw by returning to h8. The position
+    # alone cannot tell either Worker request about the two earlier visits.
+    assert page.evaluate("""async () => {
+      const g=new Chess('7k/8/8/8/8/8/3R4/K7 w - - 0 1');
+      for (const m of 'Kb1 Kg8 Ka1 Kh8 Kb1 Kg8 Ka1'.split(' ')) if (!g.move(m)) return false;
+      const prior=g.prior_positions();
+      const cpu=await new Promise(done=>Engine.chooseMove(g.fen(),2,done,prior));
+      const hint=await new Promise(done=>Engine.bestMove(g.fen(),done,prior));
+      return cpu?.to==='h8' && hint?.to==='h8' && !!g.move(cpu) && g.in_threefold_repetition();
+    }""")
     # P-80: verify that the corrected Japanese / English catalog reaches
     # the actual puzzle UI, including both mate sequences.
     page.locator('.tab[data-tab="puzzle"]').click(force=True)
